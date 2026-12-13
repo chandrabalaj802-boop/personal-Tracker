@@ -1,0 +1,542 @@
+{
+  "app": "Learntrack",
+  "exportedAt": "2026-12-13T17:46:40.807808",
+  "state": {
+    "settings": {
+      "userName": "Learner",
+      "profilePhoto": "",
+      "dailyHoursGoal": 2.0,
+      "dailyTasksGoal": 3,
+      "collegeLeaveStart": "",
+      "collegeLeaveEnd": "",
+      "timetableTemplates": []
+    },
+    "pythonDays": [
+      {
+        "day": 1,
+        "topic": "Setup, print, comments",
+        "isMiniProject": false,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 2,
+        "topic": "Variables and data types",
+        "isMiniProject": false,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 3,
+        "topic": "Input and type conversion",
+        "isMiniProject": false,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 4,
+        "topic": "Operators",
+        "isMiniProject": false,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 5,
+        "topic": "if, elif, else",
+        "isMiniProject": false,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 6,
+        "topic": "for and while loops",
+        "isMiniProject": false,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 7,
+        "topic": "Mini project - Number guessing game",
+        "isMiniProject": true,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 8,
+        "topic": "Strings and string methods",
+        "isMiniProject": false,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 9,
+        "topic": "Lists",
+        "isMiniProject": false,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 10,
+        "topic": "Tuples and sets",
+        "isMiniProject": false,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 11,
+        "topic": "Dictionaries",
+        "isMiniProject": false,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 12,
+        "topic": "Functions",
+        "isMiniProject": false,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 13,
+        "topic": "Arguments, return, scope, lambda",
+        "isMiniProject": false,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 14,
+        "topic": "Mini project - Contact book",
+        "isMiniProject": true,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 15,
+        "topic": "List and dictionary comprehensions",
+        "isMiniProject": false,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 16,
+        "topic": "Modules and packages",
+        "isMiniProject": false,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 17,
+        "topic": "File handling",
+        "isMiniProject": false,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 18,
+        "topic": "Exception handling",
+        "isMiniProject": false,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 19,
+        "topic": "JSON and CSV",
+        "isMiniProject": false,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 20,
+        "topic": "Recursion",
+        "isMiniProject": false,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 21,
+        "topic": "Mini project - Expense tracker with file storage",
+        "isMiniProject": true,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 22,
+        "topic": "Classes and objects",
+        "isMiniProject": false,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 23,
+        "topic": "Constructors and methods",
+        "isMiniProject": false,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 24,
+        "topic": "Inheritance and polymorphism",
+        "isMiniProject": false,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 25,
+        "topic": "Encapsulation and abstraction",
+        "isMiniProject": false,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 26,
+        "topic": "Iterators, generators, decorators",
+        "isMiniProject": false,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 27,
+        "topic": "Virtual environment, pip, APIs",
+        "isMiniProject": false,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      },
+      {
+        "day": 28,
+        "topic": "Final project - Library management system",
+        "isMiniProject": true,
+        "checklist": {
+          "learn": false,
+          "problems": false,
+          "revision": false
+        },
+        "completedDates": {
+          "learn": "",
+          "problems": "",
+          "revision": ""
+        },
+        "actualHours": 0.0,
+        "hoursDate": ""
+      }
+    ],
+    "dailyTasks": [],
+    "holidays": [],
+    "certificates": [],
+    "roadmap": [
+      {
+        "id": 1,
+        "month": "Month 1",
+        "title": "Python",
+        "notes": "",
+        "progress": 0.0
+      },
+      {
+        "id": 2,
+        "month": "Month 2",
+        "title": "Python Advanced + DSA",
+        "notes": "",
+        "progress": 0.0
+      },
+      {
+        "id": 3,
+        "month": "Month 3",
+        "title": "HTML + CSS + JavaScript",
+        "notes": "",
+        "progress": 0.0
+      },
+      {
+        "id": 4,
+        "month": "Month 4",
+        "title": "Django + REST API",
+        "notes": "",
+        "progress": 0.0
+      },
+      {
+        "id": 5,
+        "month": "Month 5",
+        "title": "SQL + Full Stack Integration",
+        "notes": "",
+        "progress": 0.0
+      },
+      {
+        "id": 6,
+        "month": "Month 6",
+        "title": "Projects + Deployment",
+        "notes": "",
+        "progress": 0.0
+      }
+    ],
+    "projects": [],
+    "pythonHoursLog": {}
+  }
+}

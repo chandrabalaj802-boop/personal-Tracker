@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Import Learntrack Data</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="app-backdrop">
+    <div class="card" style="max-width: 620px; width: 100%;">
+      <h1 class="card-title" style="font-size: 1.35rem;">Import Learntrack Data</h1>
+      <p class="card-subtitle" style="margin: 10px 0 18px;">
+        Choose the JSON file exported from the old Learntrack app.
+      </p>
+      <form id="importForm" class="section-stack">
+        <div class="field">
+          <label for="importFile">Learntrack JSON file</label>
+          <input class="input" id="importFile" type="file" accept=".json,application/json" required />
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-primary" type="submit">Import data</button>
+          <a class="btn" href="/">Back to Learntrack</a>
+        </div>
+        <div id="importMessage" class="success-msg" style="display:none;"></div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById("importForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const fileInput = document.getElementById("importFile");
+      const message = document.getElementById("importMessage");
+      const file = fileInput.files[0];
+      if (!file) return;
+
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const response = await fetch("/api/import", {
+        method: "POST",
+        body: formData
+      });
+      const result = await response.json();
+
+      message.style.display = "block";
+      message.textContent = response.ok
+        ? "Import complete. Open Learntrack to see your saved data."
+        : (result.error || "Import failed.");
+      message.className = response.ok ? "success-msg" : "error-msg";
+    });
+  </script>
+</body>
+</html>

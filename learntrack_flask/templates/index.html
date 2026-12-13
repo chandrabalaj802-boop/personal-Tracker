@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Personal Learning Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-backdrop" id="appScreen" style="display:flex;">
+    <div class="app-shell">
+      <!-- Left Sidebar Navigation (Desktop) / Bottom Scrollable Bar (Mobile) -->
+      <aside class="sidebar" aria-label="Main navigation">
+        <div class="brand">
+          <span class="brand-text">Learn<span class="brand-accent">t</span>rack</span>
+        </div>
+
+        <div class="profile-box">
+          <button class="profile-avatar" id="profileAvatar" type="button" title="Change profile photo" aria-label="Change profile photo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M5 20c0-3.8 3.1-6 7-6s7 2.2 7 6"></path>
+            </svg>
+          </button>
+          <input type="file" id="profilePhotoInput" accept="image/jpeg,image/png" hidden />
+          <div class="profile-info">
+            <div class="profile-name" id="sidebarUserName">My Learning</div>
+            <div class="profile-sub" id="sidebarStreakLabel">0 day streak</div>
+          </div>
+        </div>
+
+        <nav class="nav-list" id="navList">
+          <button class="nav-item active" data-section="dashboard" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <rect x="3" y="3" width="8" height="8" rx="2"></rect>
+                <rect x="13" y="3" width="8" height="8" rx="2"></rect>
+                <rect x="3" y="13" width="8" height="8" rx="2"></rect>
+                <rect x="13" y="13" width="8" height="8" rx="2"></rect>
+              </svg>
+            </span>
+            <span class="nav-label">Dashboard</span>
+          </button>
+
+          <button class="nav-item" data-section="python" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </span>
+            <span class="nav-label">Python 28 Days</span>
+          </button>
+
+          <button class="nav-item" data-section="daily" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </span>
+            <span class="nav-label">Daily Study Tracker</span>
+          </button>
+
+          <button class="nav-item" data-section="holidays" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+            </span>
+            <span class="nav-label">Holiday Tracker</span>
+          </button>
+
+          <button class="nav-item" data-section="certificates" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="9" r="6"></circle>
+                <path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"></path>
+              </svg>
+            </span>
+            <span class="nav-label">Free Certificates</span>
+          </button>
+
+          <button class="nav-item" data-section="roadmap" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18M3 12h12M3 18h18"></path>
+                <circle cx="19" cy="12" r="2"></circle>
+              </svg>
+            </span>
+            <span class="nav-label">6 Months Roadmap</span>
+          </button>
+
+          <button class="nav-item" data-section="projects" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"></path>
+              </svg>
+            </span>
+            <span class="nav-label">Project Tracker</span>
+          </button>
+
+          <button class="nav-item" data-section="analytics" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+            </span>
+            <span class="nav-label">Analytics</span>
+          </button>
+
+          <button class="nav-item" data-section="settings" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </span>
+            <span class="nav-label">Settings</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-date" id="sidebarDate"></div>
+        </div>
+      </aside>
+
+      <!-- Main Cream Content Area -->
+      <main class="main-area">
+        <header class="top-header">
+          <div class="header-greeting">
+            <h1 id="pageTitle">MY PERSONAL LEARNING TRACKER</h1>
+          </div>
+
+          <div class="header-controls">
+            <label class="search-pill" aria-label="Search tracker">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+              </svg>
+              <input type="search" id="globalSearch" placeholder="search topics, tasks, projects..." />
+            </label>
+
+            <button class="icon-btn" id="todayFocusBtn" type="button" title="Jump to Python 28 Days">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"></path>
+              </svg>
+              <span class="notify-dot" id="pendingDot"></span>
+            </button>
+
+            <button class="icon-btn" id="quickSettingsBtn" type="button" title="Open Settings">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="5" r="1.8"></circle>
+                <circle cx="12" cy="12" r="1.8"></circle>
+                <circle cx="12" cy="19" r="1.8"></circle>
+              </svg>
+            </button>
+
+          </div>
+        </header>
+
+        <!-- Dynamic Section Views -->
+        <div class="content-viewport" id="contentViewport">
+          <!-- 1. DASHBOARD -->
+          <section class="view active" id="view-dashboard" aria-label="Dashboard"></section>
+
+          <!-- 2. PYTHON 28 DAYS -->
+          <section class="view" id="view-python" aria-label="Python 28 Days"></section>
+
+          <!-- 3. DAILY STUDY TRACKER -->
+          <section class="view" id="view-daily" aria-label="Daily Study Tracker"></section>
+
+          <!-- 4. HOLIDAY TRACKER -->
+          <section class="view" id="view-holidays" aria-label="Holiday Tracker"></section>
+
+          <!-- 5. FREE CERTIFICATES -->
+          <section class="view" id="view-certificates" aria-label="Free Certificates"></section>
+
+          <!-- 6. 6 MONTHS ROADMAP -->
+          <section class="view" id="view-roadmap" aria-label="6 Months Roadmap"></section>
+
+          <!-- 7. PROJECT TRACKER -->
+          <section class="view" id="view-projects" aria-label="Project Tracker"></section>
+
+          <!-- 8. ANALYTICS -->
+          <section class="view" id="view-analytics" aria-label="Analytics"></section>
+
+          <!-- 9. SETTINGS -->
+          <section class="view" id="view-settings" aria-label="Settings"></section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
+
