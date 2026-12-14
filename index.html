@@ -11,7 +11,71 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="app-backdrop" id="appScreen" style="display:flex;">
+  <main class="auth-backdrop" id="loginScreen">
+    <section class="auth-card" aria-labelledby="authTitle">
+      <a class="auth-brand" href="#" aria-label="Learntrack home">Learn<span>t</span>rack</a>
+      <p class="auth-kicker">YOUR LEARNING, IN FOCUS</p>
+      <h1 id="authTitle">Welcome back</h1>
+      <p class="auth-description" id="authDescription">Sign in to continue your learning journey.</p>
+
+      <div class="auth-tabs" id="authTabs" role="tablist" aria-label="Account access">
+        <button class="auth-tab active" type="button" role="tab" data-auth-tab="signin" aria-selected="true">Sign In</button>
+        <button class="auth-tab" type="button" role="tab" data-auth-tab="signup" aria-selected="false">Sign Up</button>
+      </div>
+
+      <div class="auth-message" id="authMessage" role="status" aria-live="polite" hidden></div>
+      <input id="authMode" type="hidden" value="signin" />
+      <form id="loginForm" class="auth-form">
+        <label class="auth-field" for="authEmail">
+          Email
+          <input class="input" id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
+        </label>
+        <label class="auth-field" for="authPassword">
+          Password
+          <input class="input" id="authPassword" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required />
+        </label>
+        <label class="auth-field" id="confirmPasswordField" for="authConfirmPassword" hidden>
+          Confirm password
+          <input class="input" id="authConfirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter your password again" />
+        </label>
+        <button class="btn btn-primary auth-primary" type="submit">Sign In</button>
+        <button class="auth-text-button" id="forgotPasswordLink" type="button">Forgot password?</button>
+      </form>
+
+      <form id="forgotForm" class="auth-form" hidden>
+        <label class="auth-field" for="forgotEmail">
+          Email
+          <input class="input" id="forgotEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
+        </label>
+        <button class="btn btn-primary auth-primary" type="submit">Send reset link</button>
+        <button class="auth-text-button" id="backToSignIn" type="button">Back to sign in</button>
+      </form>
+      <p class="auth-footnote">Your learning progress is private to your account.</p>
+    </section>
+  </main>
+
+  <main class="auth-backdrop" id="resetScreen" hidden>
+    <section class="auth-card" aria-labelledby="resetTitle">
+      <a class="auth-brand" href="#" aria-label="Learntrack home">Learn<span>t</span>rack</a>
+      <p class="auth-kicker">ACCOUNT SECURITY</p>
+      <h1 id="resetTitle">Choose a new password</h1>
+      <p class="auth-description">Use at least 8 characters for your new password.</p>
+      <div class="auth-message" id="resetMessage" role="status" aria-live="polite" hidden></div>
+      <form id="resetForm" class="auth-form">
+        <label class="auth-field" for="resetPassword">
+          New password
+          <input class="input" id="resetPassword" type="password" autocomplete="new-password" minlength="8" required />
+        </label>
+        <label class="auth-field" for="resetConfirmPassword">
+          Confirm new password
+          <input class="input" id="resetConfirmPassword" type="password" autocomplete="new-password" minlength="8" required />
+        </label>
+        <button class="btn btn-primary auth-primary" type="submit">Update password</button>
+      </form>
+    </section>
+  </main>
+
+  <div class="app-backdrop" id="appScreen" style="display:none;">
     <div class="app-shell">
       <!-- Left Sidebar Navigation (Desktop) / Bottom Scrollable Bar (Mobile) -->
       <aside class="sidebar" aria-label="Main navigation">
@@ -199,8 +263,10 @@
         </div>
       </main>
     </div>
+    <div class="sync-status" id="syncStatus" role="status" aria-live="polite" hidden></div>
   </div>
 
+  <script src="auth.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

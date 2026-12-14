@@ -1,6 +1,6 @@
 /* ==========================================================================
    My Personal Learning Tracker — Application Logic
-   All data persisted in localStorage. Zero fake progress, holidays, or certificates.
+   Tracker data is stored in the signed-in user's Supabase account.
    ========================================================================== */
 
 const BASE_STORAGE_KEY = "my_personal_learning_tracker_v1";
@@ -103,36 +103,85 @@ function createDefaultState() {
   };
 }
 
-function loadState() {
-  try {
-    const raw = localStorage.getItem(getStorageKey());
-    if (!raw) return createDefaultState();
-    const parsed = JSON.parse(raw);
-    const def = createDefaultState();
-    return {
-      ...def,
-      ...parsed,
-      settings: { ...def.settings, ...(parsed.settings || {}) },
-      pythonDays: Array.isArray(parsed.pythonDays) && parsed.pythonDays.length === 28
-        ? parsed.pythonDays
-        : def.pythonDays,
-      dailyTasks: Array.isArray(parsed.dailyTasks) ? parsed.dailyTasks : [],
-      holidays: Array.isArray(parsed.holidays) ? parsed.holidays : [],
-      certificates: Array.isArray(parsed.certificates) ? parsed.certificates : [],
-      roadmap: Array.isArray(parsed.roadmap) && parsed.roadmap.length ? parsed.roadmap : def.roadmap,
-      projects: Array.isArray(parsed.projects) ? parsed.projects : [],
-      pythonHoursLog: parsed.pythonHoursLog || {}
-    };
-  } catch (e) {
-    return createDefaultState();
-  }
+function normalizeState(parsed) {
+  const saved = parsed && typeof parsed === "object" ? parsed : {};
+  const def = createDefaultState();
+  return {
+    ...def,
+    ...saved,
+    settings: { ...def.settings, ...(saved.settings || {}) },
+    pythonDays: Array.isArray(saved.pythonDays) && saved.pythonDays.length === 28
+      ? saved.pythonDays
+      : def.pythonDays,
+    dailyTasks: Array.isArray(saved.dailyTasks) ? saved.dailyTasks : [],
+    holidays: Array.isArray(saved.holidays) ? saved.holidays : [],
+    certificates: Array.isArray(saved.certificates) ? saved.certificates : [],
+    roadmap: Array.isArray(saved.roadmap) && saved.roadmap.length ? saved.roadmap : def.roadmap,
+    projects: Array.isArray(saved.projects) ? saved.projects : [],
+    pythonHoursLog: saved.pythonHoursLog || {}
+  };
+}
+
+let state = createDefaultState();
+let activeSession = null;
+let persistenceReady = false;
+let hasCloudState = false;
+let saveTimer = null;
+let saveQueue = Promise.resolve();
+let lastPersistenceError = "";
+
+function showSyncStatus(message, type = "info") {
+  const status = document.getElementById("syncStatus");
+  if (!status) return;
+  status.textContent = message;
+  status.className = `sync-status ${type}`;
+  status.hidden = !message;
 }
 
 function saveState() {
-  localStorage.setItem(getStorageKey(), JSON.stringify(state));
+  if (!persistenceReady || !activeSession) return;
+  showSyncStatus("Saving your tracker…", "info");
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    saveTimer = null;
+    persistCurrentState();
+  }, 300);
 }
 
-let state = loadState();
+function persistCurrentState() {
+  if (!persistenceReady || !activeSession) return saveQueue;
+  const snapshot = JSON.parse(JSON.stringify(state));
+  const ownerId = activeSession.user.id;
+  saveQueue = saveQueue
+    .then(() => {
+      if (!persistenceReady || activeSession?.user.id !== ownerId) return;
+      return window.supabase.data.saveTrackerState(snapshot);
+    })
+    .then(() => {
+      lastPersistenceError = "";
+      hasCloudState = true;
+      if (persistenceReady && activeSession?.user.id === ownerId) showSyncStatus("All changes saved", "success");
+    })
+    .catch((error) => {
+      lastPersistenceError = error.message;
+      if (persistenceReady && activeSession?.user.id === ownerId) {
+        showSyncStatus(`Could not save changes: ${error.message}`, "error");
+      }
+    });
+  return saveQueue;
+}
+
+window.flushTrackerSave = async function () {
+  if (saveTimer) {
+    clearTimeout(saveTimer);
+    saveTimer = null;
+    persistCurrentState();
+  } else if (lastPersistenceError) {
+    persistCurrentState();
+  }
+  await saveQueue;
+  return lastPersistenceError;
+};
 let activeSection = "dashboard";
 let searchQuery = "";
 let dashboardGraphMode = "daily";
@@ -141,6 +190,31 @@ let selectedDailyDate = getTodayISO();
 let holidayFilter = "all";
 let calendarCursor = new Date();
 let uiFeedback = { certError: "", settingsMsg: "" };
+
+window.startTracker = async function (session) {
+  activeSession = session;
+  persistenceReady = false;
+  lastPersistenceError = "";
+  const savedState = await window.supabase.data.loadTrackerState();
+  hasCloudState = savedState !== null;
+  const hasLegacyState = !hasCloudState && Boolean(localStorage.getItem(getStorageKey()));
+  state = normalizeState(savedState);
+  persistenceReady = true;
+  document.getElementById("appScreen").style.display = "flex";
+  showSyncStatus(hasLegacyState ? "Previous browser data is available to import from Settings." : "");
+  switchSection("dashboard");
+};
+
+window.stopTracker = function () {
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = null;
+  persistenceReady = false;
+  hasCloudState = false;
+  activeSession = null;
+  state = createDefaultState();
+  document.getElementById("appScreen").style.display = "none";
+  showSyncStatus("");
+};
 
 function esc(str) {
   return String(str ?? "")
@@ -1436,6 +1510,30 @@ function renderSettings() {
     <div class="section-stack">
       ${uiFeedback.settingsMsg ? `<div class="success-msg">${esc(uiFeedback.settingsMsg)}</div>` : ""}
 
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Account</h3>
+            <div class="card-subtitle">${esc(activeSession?.user?.email || "")}</div>
+          </div>
+          <button type="button" class="btn btn-danger" id="logoutBtn">Log Out</button>
+        </div>
+        <form id="changePasswordForm" class="form-grid">
+          <div class="field">
+            <label for="settingsNewPassword">New password</label>
+            <input class="input" id="settingsNewPassword" type="password" autocomplete="new-password" minlength="8" required />
+          </div>
+          <div class="field">
+            <label for="settingsConfirmPassword">Confirm new password</label>
+            <input class="input" id="settingsConfirmPassword" type="password" autocomplete="new-password" minlength="8" required />
+          </div>
+          <div class="field">
+            <button type="submit" class="btn btn-primary">Change Password</button>
+          </div>
+          <p class="auth-message" id="settingsPasswordMessage" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
       <div class="analytics-grid">
         <!-- Goals & Profile -->
         <div class="card">
@@ -1561,9 +1659,12 @@ function renderSettings() {
         <div class="card-header">
           <div>
             <h3 class="card-title">Data Management</h3>
-            <div class="card-subtitle">Export a JSON backup before moving to the Flask app</div>
+            <div class="card-subtitle">Export a backup or reset your account data</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            ${localStorage.getItem(getStorageKey())
+              ? `<button type="button" class="btn" id="importLegacyDataBtn">Import Browser Data</button>`
+              : ""}
             <button type="button" class="btn" id="exportOldDataBtn">Export Data</button>
             <button type="button" class="btn btn-danger" id="resetAllDataBtn">Reset All Data</button>
           </div>
@@ -1638,7 +1739,7 @@ function switchSection(section) {
 // ==========================================================================
 // Global Event Delegation
 // ==========================================================================
-document.addEventListener("click", (e) => {
+document.addEventListener("click", async (e) => {
   const navBtn = e.target.closest(".nav-item");
   if (navBtn) {
     switchSection(navBtn.dataset.section);
@@ -1855,7 +1956,7 @@ document.addEventListener("click", (e) => {
     return;
   }
 
-  // Export old localStorage data as a JSON backup
+  // Export the current account data as a JSON backup
   if (e.target.closest("#exportOldDataBtn")) {
     const payload = {
       app: "Learntrack",
@@ -1866,7 +1967,7 @@ document.addEventListener("click", (e) => {
     const downloadUrl = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = downloadUrl;
-    link.download = "learntrack-localStorage-export.json";
+    link.download = "learntrack-backup.json";
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -1876,10 +1977,39 @@ document.addEventListener("click", (e) => {
     return;
   }
 
+  if (e.target.closest("#importLegacyDataBtn")) {
+    const raw = localStorage.getItem(getStorageKey());
+    if (!raw) return;
+    const confirmation = hasCloudState
+      ? "Replace this account's current tracker data with the browser copy? Export a backup first if you need both versions. Continue only if this browser data belongs to you."
+      : "Import the tracker data previously saved in this browser into the signed-in account? This uploads it to Supabase. Continue only if this data belongs to you.";
+    if (!window.confirm(confirmation)) {
+      return;
+    }
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = null;
+    await saveQueue;
+    try {
+      const importedState = normalizeState(JSON.parse(raw));
+      await window.supabase.data.saveTrackerState(importedState);
+      state = importedState;
+      hasCloudState = true;
+      localStorage.removeItem(getStorageKey());
+      uiFeedback.settingsMsg = "Previous browser data was imported into your account.";
+      showSyncStatus("");
+      renderCurrentView();
+    } catch (error) {
+      showSyncStatus(`Could not import browser data: ${error.message}`, "error");
+      alert(`Could not import browser data: ${error.message}`);
+    }
+    return;
+  }
+
   // Settings: reset all data
   if (e.target.closest("#resetAllDataBtn")) {
     localStorage.removeItem(getStorageKey());
     state = createDefaultState();
+    hasCloudState = false;
     saveState();
     uiFeedback.settingsMsg = "All tracker data cleared back to 0%.";
     renderCurrentView();
@@ -2252,5 +2382,4 @@ document.getElementById("profilePhotoInput").addEventListener("change", (event) 
   event.target.value = "";
 });
 
-// Boot application directly without authentication.
-switchSection("dashboard");
+initializeAuthFlow();
