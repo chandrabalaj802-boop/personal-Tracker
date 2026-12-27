@@ -98,7 +98,7 @@
         </div>
 
         <nav class="nav-list" id="navList">
-          <button class="nav-item active" data-section="dashboard" type="button">
+          <button class="nav-item active" data-section="dashboard" data-mobile-main type="button">
             <span class="nav-icon">
               <svg viewBox="0 0 24 24" fill="currentColor">
                 <rect x="3" y="3" width="8" height="8" rx="2"></rect>
@@ -110,7 +110,7 @@
             <span class="nav-label">Dashboard</span>
           </button>
 
-          <button class="nav-item" data-section="python" type="button">
+          <button class="nav-item" data-section="python" data-mobile-main type="button">
             <span class="nav-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="16 18 22 12 16 6"></polyline>
@@ -118,18 +118,6 @@
               </svg>
             </span>
             <span class="nav-label">Python 28 Days</span>
-          </button>
-
-          <button class="nav-item" data-section="daily" type="button">
-            <span class="nav-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="3"></rect>
-                <line x1="16" y1="2" x2="16" y2="6"></line>
-                <line x1="8" y1="2" x2="8" y2="6"></line>
-                <line x1="3" y1="10" x2="21" y2="10"></line>
-              </svg>
-            </span>
-            <span class="nav-label">Daily Study Tracker</span>
           </button>
 
           <button class="nav-item" data-section="holidays" type="button">
@@ -152,7 +140,7 @@
             <span class="nav-label">Free Certificates</span>
           </button>
 
-          <button class="nav-item" data-section="roadmap" type="button">
+          <button class="nav-item" data-section="roadmap" data-mobile-main type="button">
             <span class="nav-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 6h18M3 12h12M3 18h18"></path>
@@ -162,13 +150,23 @@
             <span class="nav-label">6 Months Roadmap</span>
           </button>
 
-          <button class="nav-item" data-section="projects" type="button">
+          <button class="nav-item" data-section="projects" data-mobile-main type="button">
             <span class="nav-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"></path>
               </svg>
             </span>
             <span class="nav-label">Project Tracker</span>
+          </button>
+
+          <button class="nav-item" data-section="linkedin" type="button">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 3h8l4 4v14H6z"></path>
+                <path d="M14 3v5h5M9 13h6M9 17h6"></path>
+              </svg>
+            </span>
+            <span class="nav-label">LinkedIn</span>
           </button>
 
           <button class="nav-item" data-section="analytics" type="button">
@@ -192,6 +190,32 @@
             <span class="nav-label">Settings</span>
           </button>
         </nav>
+
+        <button
+          class="nav-item mobile-more-toggle"
+          id="mobileMoreToggle"
+          type="button"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mobileMoreMenu"
+        >
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="5" cy="12" r="2"></circle>
+              <circle cx="12" cy="12" r="2"></circle>
+              <circle cx="19" cy="12" r="2"></circle>
+            </svg>
+          </span>
+          <span class="nav-label">More</span>
+        </button>
+
+        <div class="mobile-more-menu" id="mobileMoreMenu" role="menu" aria-label="More navigation" hidden>
+          <button class="nav-item" data-section="holidays" type="button" role="menuitem">Holiday Tracker</button>
+          <button class="nav-item" data-section="certificates" type="button" role="menuitem">Free Certificates</button>
+          <button class="nav-item" data-section="linkedin" type="button" role="menuitem">LinkedIn</button>
+          <button class="nav-item" data-section="analytics" type="button" role="menuitem">Analytics</button>
+          <button class="nav-item" data-section="settings" type="button" role="menuitem">Settings</button>
+        </div>
 
         <div class="sidebar-footer">
           <div class="sidebar-date" id="sidebarDate"></div>
@@ -240,10 +264,7 @@
           <!-- 2. PYTHON 28 DAYS -->
           <section class="view" id="view-python" aria-label="Python 28 Days"></section>
 
-          <!-- 3. DAILY STUDY TRACKER -->
-          <section class="view" id="view-daily" aria-label="Daily Study Tracker"></section>
-
-          <!-- 4. HOLIDAY TRACKER -->
+          <!-- 3. HOLIDAY TRACKER -->
           <section class="view" id="view-holidays" aria-label="Holiday Tracker"></section>
 
           <!-- 5. FREE CERTIFICATES -->
@@ -254,6 +275,9 @@
 
           <!-- 7. PROJECT TRACKER -->
           <section class="view" id="view-projects" aria-label="Project Tracker"></section>
+
+          <!-- LinkedIn Post Drafts -->
+          <section class="view" id="view-linkedin" aria-label="LinkedIn Post Drafts"></section>
 
           <!-- 8. ANALYTICS -->
           <section class="view" id="view-analytics" aria-label="Analytics"></section>

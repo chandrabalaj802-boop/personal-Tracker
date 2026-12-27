@@ -209,6 +209,15 @@ a:hover {
   flex: 1;
 }
 
+.mobile-more-toggle,
+.mobile-more-menu {
+  display: none;
+}
+
+.mobile-more-menu[hidden] {
+  display: none !important;
+}
+
 .nav-item {
   border: none;
   background: transparent;
@@ -224,6 +233,10 @@ a:hover {
   color: var(--sidebar-text);
   transition: background 0.18s ease, color 0.18s ease;
   position: relative;
+}
+
+.nav-item.mobile-more-toggle {
+  display: none;
 }
 
 .nav-item:hover {
@@ -1344,6 +1357,38 @@ a:hover {
   gap: 14px;
 }
 
+.dashboard-focus {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.dashboard-focus h3 {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.dashboard-focus p {
+  color: var(--plum-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 8px;
+}
+
+.dashboard-stats .metric-pill {
+  padding: 9px 10px;
+}
+
+.dashboard-stats .metric-value {
+  font-size: 1rem;
+}
+
 /* Schedule + Calendar Card */
 .schedule-body {
   display: grid;
@@ -1430,16 +1475,61 @@ a:hover {
   font-weight: 500;
 }
 
-.cal-day.has-activity::after {
-  content: "";
-  position: absolute;
-  bottom: 1px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--ring-teal);
+.cal-day.activity-1,
+.activity-legend-cell.level-1 {
+  background: #e5f4e9;
+  color: #234631;
+}
+
+.cal-day.activity-2,
+.activity-legend-cell.level-2 {
+  background: #cbe8d3;
+  color: #234631;
+}
+
+.cal-day.activity-3,
+.activity-legend-cell.level-3 {
+  background: #a6d9b5;
+  color: #234631;
+}
+
+.cal-day.activity-4,
+.activity-legend-cell.level-4 {
+  background: #7cc891;
+  color: #234631;
+}
+
+.cal-day.activity-1:hover,
+.cal-day.activity-2:hover,
+.cal-day.activity-3:hover,
+.cal-day.activity-4:hover {
+  outline: 2px solid #477d57;
+}
+
+.activity-calendar-wrap .mini-calendar {
+  width: min(100%, 360px);
+}
+
+.activity-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 10px;
+  color: var(--plum-muted);
+  font-size: 0.65rem;
+}
+
+.activity-legend-cell {
+  width: 11px;
+  height: 11px;
+  border: 1px solid rgba(35, 70, 49, 0.12);
+  border-radius: 3px;
+  background: var(--bg-card);
+}
+
+.activity-legend-cell.level-0 {
+  background: var(--bg-pill);
 }
 
 /* Dashboard Metrics Strip & Graph Card */
@@ -1612,6 +1702,37 @@ a:hover {
   gap: 16px;
 }
 
+.linkedin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 14px;
+}
+
+.linkedin-draft-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.linkedin-draft-textarea {
+  min-height: 250px;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.linkedin-note {
+  margin-top: 8px;
+  color: var(--plum-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.linkedin-copy-status {
+  min-height: 1.2em;
+  color: var(--plum-muted);
+  font-size: 0.78rem;
+}
+
 .summary-banner {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -1698,6 +1819,72 @@ a:hover {
 .check-row.checked span {
   text-decoration: line-through;
   color: var(--plum-muted);
+}
+
+.python-exercises {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.exercise-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 11px;
+  background: var(--bg-pill);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+}
+
+.exercise-card.completed {
+  border-color: var(--gold);
+}
+
+.exercise-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.exercise-heading h4 {
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.exercise-done {
+  background: var(--active-menu);
+  color: var(--active-menu-text);
+}
+
+.exercise-question,
+.exercise-hint {
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.exercise-hint {
+  color: var(--plum-muted);
+}
+
+.exercise-link-field {
+  gap: 4px;
+}
+
+.exercise-link-field .input {
+  font-size: 0.78rem;
+}
+
+.legacy-checklist summary {
+  color: var(--plum-muted);
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.legacy-checklist .checklist {
+  margin-top: 8px;
 }
 
 .day-card-footer {
@@ -1911,26 +2098,76 @@ a:hover {
 
   .nav-list {
     flex-direction: row;
-    overflow-x: auto;
-    gap: 6px;
-    scrollbar-width: none;
+    justify-content: space-between;
+    gap: 2px;
+    min-width: 0;
   }
 
-  .nav-list::-webkit-scrollbar {
+  .nav-list .nav-item:not([data-mobile-main]) {
     display: none;
   }
 
-  .nav-item {
+  .nav-list .nav-item[data-mobile-main] {
     flex-direction: column;
     gap: 3px;
-    padding: 6px 12px;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 6px 2px;
     border-radius: 12px;
-    flex-shrink: 0;
     font-size: 0.72rem;
+  }
+
+  .nav-list .nav-item[data-section="python"] .nav-label {
+    font-size: 0.64rem;
   }
 
   .nav-item.active {
     background: var(--bg-cream);
+  }
+
+  .nav-item.mobile-more-toggle {
+    display: flex;
+    flex: 0 0 56px;
+    flex-direction: column;
+    gap: 3px;
+    padding: 6px 4px;
+    border-radius: 12px;
+    font-size: 0.72rem;
+  }
+
+  .mobile-more-menu:not([hidden]) {
+    position: absolute;
+    right: 10px;
+    bottom: calc(100% + 8px);
+    z-index: 60;
+    display: flex;
+    width: min(240px, calc(100vw - 20px));
+    max-height: min(65vh, 480px);
+    flex-direction: column;
+    gap: 4px;
+    overflow-y: auto;
+    padding: 8px;
+    background: var(--bg-sidebar);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    box-shadow: 0 8px 26px rgba(46, 27, 48, 0.24);
+  }
+
+  .mobile-more-menu .nav-item:not([data-mobile-main]) {
+    display: flex;
+    width: 100%;
+    flex: 0 0 auto;
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    color: var(--sidebar-text);
+  }
+
+  .mobile-more-menu .nav-item.active {
+    background: var(--active-menu);
+    color: var(--active-menu-text);
   }
 
   .main-area {

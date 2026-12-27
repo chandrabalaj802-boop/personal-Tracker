@@ -11,13 +11,13 @@ function getStorageKey() {
 
 // Exact 28-day Python roadmap from specification
 const PYTHON_28_TOPICS = [
-  "Setup, print, comments",
-  "Variables and data types",
-  "Input and type conversion",
+  "Variables and input",
   "Operators",
-  "if, elif, else",
-  "for and while loops",
-  "Mini project - Number guessing game",
+  "If-else",
+  "For loop",
+  "While loop",
+  "Strings",
+  "Revision",
   "Strings and string methods",
   "Lists",
   "Tuples and sets",
@@ -40,6 +40,78 @@ const PYTHON_28_TOPICS = [
   "Virtual environment, pip, APIs",
   "Final project - Library management system"
 ];
+
+const PREVIOUS_PYTHON_WEEK_ONE_TOPICS = [
+  "Setup, print, comments",
+  "Variables and data types",
+  "Input and type conversion",
+  "Operators",
+  "if, elif, else",
+  "for and while loops",
+  "Mini project - Number guessing game"
+];
+
+const PYTHON_WEEK_ONE_EXERCISES = {
+  1: [
+    { type: "basic", question: "Ask for a name and age, then print a sentence containing both.", hint: "Use input() twice and include both values in an f-string." },
+    { type: "medium", question: "Read two numbers and print their sum, difference, product, and quotient.", hint: "Convert each input to float before doing arithmetic." },
+    { type: "interview", question: "Read two values and swap them without using a third variable.", hint: "Python supports simultaneous assignment." },
+    { type: "theory", question: "What is a variable, and what type of value does input() return?", hint: "Think about names that refer to values and text entered at the prompt." }
+  ],
+  2: [
+    { type: "basic", question: "Read a number and print its square and remainder when divided by 3.", hint: "Use ** for the square and % for the remainder." },
+    { type: "medium", question: "Read a number of minutes and convert it to hours and remaining minutes.", hint: "Use // for whole hours and % for leftover minutes." },
+    { type: "interview", question: "Read an integer and report whether it is divisible by both 3 and 5.", hint: "Combine two modulo checks with and." },
+    { type: "theory", question: "How do arithmetic, comparison, and logical operators differ?", hint: "Compare the values each operator category produces." }
+  ],
+  3: [
+    { type: "basic", question: "Read an integer and print whether it is positive, negative, or zero.", hint: "Use if, elif, and else to cover all three cases." },
+    { type: "medium", question: "Read a year and determine whether it is a leap year.", hint: "A leap year is divisible by 400, or divisible by 4 but not by 100." },
+    { type: "interview", question: "Print FizzBuzz from 1 to 30: use Fizz for multiples of 3, Buzz for 5, and FizzBuzz for both.", hint: "Check divisibility by both 3 and 5 before checking either one alone." },
+    { type: "theory", question: "When should you use if, elif, and else in a conditional?", hint: "Consider how Python chooses which branch to run." }
+  ],
+  4: [
+    { type: "basic", question: "Use a for loop to print the integers from 1 through 10.", hint: "The stop value in range() is excluded." },
+    { type: "medium", question: "Read n and use a for loop to calculate the sum from 1 through n.", hint: "Start a running total at zero before the loop." },
+    { type: "interview", question: "Read an integer and determine whether it is prime using a for loop.", hint: "You only need to test divisors up to the square root of the number." },
+    { type: "theory", question: "What values does range(start, stop, step) produce?", hint: "Pay attention to whether stop is included." }
+  ],
+  5: [
+    { type: "basic", question: "Use a while loop to print a countdown from 5 to 1.", hint: "Decrease the counter each time through the loop." },
+    { type: "medium", question: "Keep asking for numbers until the user enters 0, then print their total.", hint: "Update both the total and the sentinel-controlled loop condition." },
+    { type: "interview", question: "Read a positive integer and reverse its digits using a while loop.", hint: "Use % 10 to get the last digit and // 10 to remove it." },
+    { type: "theory", question: "What can cause a while loop to run forever, and how can you prevent it?", hint: "Check that the loop condition can eventually become false." }
+  ],
+  6: [
+    { type: "basic", question: "Read a sentence and print its character count and uppercase version.", hint: "Try len() and the string upper() method." },
+    { type: "medium", question: "Count how many vowels appear in a sentence, ignoring letter case.", hint: "Normalize the text and test each character against a vowel string." },
+    { type: "interview", question: "Return the first character in a string that appears only once; report when none exists.", hint: "Count characters first, then scan the original string in order." },
+    { type: "theory", question: "Are Python strings mutable? What does slicing return?", hint: "Consider whether changing one character modifies the original string." }
+  ],
+  7: [
+    { type: "basic", question: "Read three numbers and print their sum, average, and largest value.", hint: "Combine numeric conversion, arithmetic, and max()." },
+    { type: "medium", question: "Read a sentence and build a dictionary containing the count of each word.", hint: "Split the sentence into words and increment a dictionary count." },
+    { type: "interview", question: "Given a list of integers, find the second-largest distinct value without sorting.", hint: "Track the largest and second-largest values in one pass." },
+    { type: "theory", question: "Explain how variables, operators, conditionals, loops, and strings can work together in a program.", hint: "Describe a small program that reads text, makes a decision, and repeats work." }
+  ]
+};
+
+function createPythonExercises(day, topic) {
+  const weekOne = PYTHON_WEEK_ONE_EXERCISES[day];
+  const prompts = weekOne || [
+    { type: "basic", question: `Write a small program using ${topic}.`, hint: "Start with a short example that demonstrates the topic." },
+    { type: "medium", question: `Solve a practical problem that uses ${topic}.`, hint: "Break the problem into input, processing, and output." },
+    { type: "interview", question: `Solve an interview-style challenge involving ${topic}.`, hint: "Consider edge cases before choosing your approach." },
+    { type: "theory", question: `Explain the main ideas in ${topic} and when you would use them.`, hint: "Use a small example to make the explanation concrete." }
+  ];
+
+  return prompts.map((exercise) => ({
+    ...exercise,
+    githubLink: "",
+    done: false,
+    completedDate: ""
+  }));
+}
 
 // Exact 6-month roadmap from specification
 const SIX_MONTH_DEFAULTS = [
@@ -64,6 +136,20 @@ function makeId() {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 }
 
+function createDefaultProjectSchedule() {
+  return Array.from({ length: 12 }, (_, index) => {
+    const week = (index + 1) * 2;
+    return {
+      id: `week-${String(week).padStart(2, "0")}`,
+      week,
+      name: "",
+      status: "Planned",
+      githubLink: "",
+      demoLink: ""
+    };
+  });
+}
+
 // Create clean default state with zero fake data
 function createDefaultState() {
   return {
@@ -80,6 +166,7 @@ function createDefaultState() {
       day: idx + 1,
       topic,
       isMiniProject: topic.toLowerCase().includes("mini project") || topic.toLowerCase().includes("final project"),
+      exercises: createPythonExercises(idx + 1, topic),
       checklist: {
         learn: false,
         problems: false,
@@ -99,6 +186,8 @@ function createDefaultState() {
     certificates: [],
     roadmap: SIX_MONTH_DEFAULTS.map((m) => ({ ...m })),
     projects: [],
+    projectSchedule: createDefaultProjectSchedule(),
+    linkedinDrafts: { wednesday: "", sunday: "" },
     pythonHoursLog: {}
   };
 }
@@ -106,18 +195,53 @@ function createDefaultState() {
 function normalizeState(parsed) {
   const saved = parsed && typeof parsed === "object" ? parsed : {};
   const def = createDefaultState();
+  const savedPythonDays = Array.isArray(saved.pythonDays) && saved.pythonDays.length === 28
+    ? saved.pythonDays
+    : def.pythonDays;
+  const savedLinkedInDrafts = saved.linkedinDrafts && typeof saved.linkedinDrafts === "object"
+    ? saved.linkedinDrafts
+    : {};
   return {
     ...def,
     ...saved,
     settings: { ...def.settings, ...(saved.settings || {}) },
-    pythonDays: Array.isArray(saved.pythonDays) && saved.pythonDays.length === 28
-      ? saved.pythonDays
-      : def.pythonDays,
+    pythonDays: savedPythonDays.map((day, index) => {
+      const defaultDay = def.pythonDays[index];
+      const previousTopic = PREVIOUS_PYTHON_WEEK_ONE_TOPICS[index];
+      const topic = index < 7 && day.topic === previousTopic
+        ? defaultDay.topic
+        : day.topic || defaultDay.topic;
+      const defaultExercises = createPythonExercises(day.day || index + 1, topic);
+      const exercises = Array.isArray(day.exercises) && day.exercises.length === 4
+        ? day.exercises.map((exercise, exerciseIndex) => ({
+          ...defaultExercises[exerciseIndex],
+          ...exercise
+        }))
+        : defaultExercises;
+      return {
+        ...defaultDay,
+        ...day,
+        topic,
+        exercises,
+        checklist: { ...defaultDay.checklist, ...(day.checklist || {}) },
+        completedDates: { ...defaultDay.completedDates, ...(day.completedDates || {}) }
+      };
+    }),
     dailyTasks: Array.isArray(saved.dailyTasks) ? saved.dailyTasks : [],
     holidays: Array.isArray(saved.holidays) ? saved.holidays : [],
     certificates: Array.isArray(saved.certificates) ? saved.certificates : [],
     roadmap: Array.isArray(saved.roadmap) && saved.roadmap.length ? saved.roadmap : def.roadmap,
     projects: Array.isArray(saved.projects) ? saved.projects : [],
+    projectSchedule: Array.isArray(saved.projectSchedule)
+      ? saved.projectSchedule.map((project) => ({
+        ...(def.projectSchedule.find((item) => item.id === project.id) || {}),
+        ...project
+      }))
+      : def.projectSchedule,
+    linkedinDrafts: {
+      wednesday: typeof savedLinkedInDrafts.wednesday === "string" ? savedLinkedInDrafts.wednesday : "",
+      sunday: typeof savedLinkedInDrafts.sunday === "string" ? savedLinkedInDrafts.sunday : ""
+    },
     pythonHoursLog: saved.pythonHoursLog || {}
   };
 }
@@ -189,7 +313,7 @@ let pythonFilter = "all";
 let selectedDailyDate = getTodayISO();
 let holidayFilter = "all";
 let calendarCursor = new Date();
-let uiFeedback = { certError: "", settingsMsg: "" };
+let uiFeedback = { certError: "", settingsMsg: "", linkedinMsg: "" };
 
 window.startTracker = async function (session) {
   activeSession = session;
@@ -237,12 +361,14 @@ function calcTimeDiffHours(startTime, endTime) {
 // Metrics & Streak Calculations (100% Real Data)
 // ==========================================================================
 function getPythonDayProgress(dayObj) {
-  const checks = [dayObj.checklist.learn, dayObj.checklist.problems, dayObj.checklist.revision];
-  const doneCount = checks.filter(Boolean).length;
+  const exercises = Array.isArray(dayObj.exercises) ? dayObj.exercises : [];
+  const doneCount = exercises.filter((exercise) => exercise.done).length;
+  const total = exercises.length || 4;
   return {
     doneCount,
-    pct: Math.round((doneCount / 3) * 100),
-    status: doneCount === 3 ? "Completed" : doneCount > 0 ? "In Progress" : "Pending"
+    total,
+    pct: Math.round((doneCount / total) * 100),
+    status: doneCount === total ? "Completed" : doneCount > 0 ? "In Progress" : "Pending"
   };
 }
 
@@ -252,6 +378,9 @@ function getAllCompletedActivityDates() {
   state.pythonDays.forEach((d) => {
     Object.values(d.completedDates || {}).forEach((dt) => {
       if (dt) dates.add(dt);
+    });
+    (d.exercises || []).forEach((exercise) => {
+      if (exercise.done && exercise.completedDate) dates.add(exercise.completedDate);
     });
   });
 
@@ -297,18 +426,21 @@ function getMetrics() {
   const today = getTodayISO();
 
   let pyChecklistDone = 0;
-  const pyChecklistTotal = state.pythonDays.length * 3;
+  const pyChecklistTotal = state.pythonDays.reduce((total, day) => total + (day.exercises || []).length, 0);
   let pyCompletedDays = 0;
   let pyHours = 0;
 
   state.pythonDays.forEach((d) => {
     const prog = getPythonDayProgress(d);
     pyChecklistDone += prog.doneCount;
-    if (prog.doneCount === 3) pyCompletedDays += 1;
+    if (prog.doneCount === prog.total) pyCompletedDays += 1;
     pyHours += Number(d.actualHours) || 0;
   });
 
   const pythonPct = Math.round((pyChecklistDone / pyChecklistTotal) * 100);
+  const codingExercises = state.pythonDays.flatMap((day) => day.exercises || [])
+    .filter((exercise) => exercise.type !== "theory");
+  const codingTasksSolved = codingExercises.filter((exercise) => exercise.done).length;
 
   const todayDailyTasks = state.dailyTasks.filter((t) => t.date === today);
   const todayDailyDone = todayDailyTasks.filter((t) => t.completed).length;
@@ -318,6 +450,9 @@ function getMetrics() {
   state.pythonDays.forEach((d) => {
     Object.values(d.completedDates || {}).forEach((dt) => {
       if (dt === today) pyTasksDoneToday += 1;
+    });
+    (d.exercises || []).forEach((exercise) => {
+      if (exercise.done && exercise.completedDate === today) pyTasksDoneToday += 1;
     });
   });
 
@@ -346,6 +481,8 @@ function getMetrics() {
     pyCompletedDays,
     pyChecklistDone,
     pyChecklistTotal,
+    codingTasksSolved,
+    codingTasksTotal: codingExercises.length,
     pyHours: Number(pyHours.toFixed(1)),
     dailyHoursTotal: Number(dailyHoursTotal.toFixed(1)),
     todayDailyTasks,
@@ -371,6 +508,11 @@ function getActivityByDateMap() {
         ensure(dt);
         map[dt].tasks += 1;
       }
+    });
+    (d.exercises || []).forEach((exercise) => {
+      if (!exercise.done || !exercise.completedDate) return;
+      ensure(exercise.completedDate);
+      map[exercise.completedDate].tasks += 1;
     });
   });
 
@@ -544,7 +686,7 @@ function renderMiniCalendar() {
   const startOffset = (firstDay.getDay() + 6) % 7;
   const daysInMonth = new Date(year, month + 1, 0).getDate();
   const todayISO = getTodayISO();
-  const activeDates = getAllCompletedActivityDates();
+  const activityByDate = getActivityByDateMap();
 
   const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
     .map((w) => `<div class="cal-weekday">${w}</div>`)
@@ -557,10 +699,11 @@ function renderMiniCalendar() {
   for (let d = 1; d <= daysInMonth; d++) {
     const iso = `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
     const isToday = iso === todayISO;
-    const hasActivity = activeDates.has(iso);
+    const activity = activityByDate[iso] || { tasks: 0, hours: 0 };
+    const activityLevel = Math.min(4, activity.tasks);
     cells += `<button type="button" class="cal-day ${isToday ? "today" : ""} ${
-      hasActivity ? "has-activity" : ""
-    }" data-cal-date="${iso}" title="Open Daily Study for ${iso}">${d}</button>`;
+      activityLevel ? `activity-${activityLevel}` : ""
+    }" data-cal-date="${iso}" aria-label="${iso}: ${activity.tasks} completed tasks, ${activity.hours.toFixed(1)} study hours" title="${iso}: ${activity.tasks} completed tasks · ${activity.hours.toFixed(1)} study hours">${d}</button>`;
   }
 
   return `
@@ -574,8 +717,38 @@ function renderMiniCalendar() {
         ${weekdays}
         ${cells}
       </div>
+      <div class="activity-legend" aria-label="Activity intensity, based on completed tasks">
+        <span>Less</span><i class="activity-legend-cell level-0"></i><i class="activity-legend-cell level-1"></i><i class="activity-legend-cell level-2"></i><i class="activity-legend-cell level-3"></i><i class="activity-legend-cell level-4"></i><span>More</span>
+      </div>
     </div>
   `;
+}
+
+function getDashboardFocus() {
+  const scheduledTask = state.dailyTasks.find((task) => task.date === getTodayISO() && !task.completed);
+  if (scheduledTask) {
+    return {
+      kind: "daily",
+      id: scheduledTask.id,
+      title: scheduledTask.name,
+      detail: `${scheduledTask.startTime || "--:--"} - ${scheduledTask.endTime || "--:--"} · ${Number(scheduledTask.plannedHours) || 0}h planned`
+    };
+  }
+
+  for (const day of state.pythonDays) {
+    const exercise = (day.exercises || []).find((item) => !item.done);
+    if (exercise) {
+      return {
+        kind: "python",
+        day: day.day,
+        exerciseType: exercise.type,
+        title: `Day ${day.day}: ${day.topic}`,
+        detail: `${exercise.type} task · ${exercise.question}`
+      };
+    }
+  }
+
+  return null;
 }
 
 // ==========================================================================
@@ -584,19 +757,13 @@ function renderMiniCalendar() {
 function renderDashboard() {
   const container = document.getElementById("view-dashboard");
   const m = getMetrics();
-  const q = searchQuery.trim().toLowerCase();
-
-  const todayList = m.todayDailyTasks.filter(
-    (t) => !q || t.name.toLowerCase().includes(q)
-  );
-
-  const pythonFocus = state.pythonDays
-    .filter((d) => {
-      if (q && !d.topic.toLowerCase().includes(q)) return false;
-      return getPythonDayProgress(d).status !== "Completed";
-    })
-    .slice(0, 3);
-
+  const focus = getDashboardFocus();
+  const certificatesReceived = state.certificates.filter((certificate) => certificate.received).length;
+  const projectsCompleted = state.projects.filter((project) => project.status === "Completed").length;
+  const topics = [
+    { name: "Python 28 Days", pct: m.pythonPct },
+    ...state.roadmap.map((item) => ({ name: `${item.month}: ${item.title}`, pct: Number(item.progress) || 0 }))
+  ];
   const series = buildGraphSeries(dashboardGraphMode);
 
   container.innerHTML = `
@@ -606,111 +773,67 @@ function renderDashboard() {
           <div class="card">
             <div class="card-header">
               <div>
-                <h2 class="card-title">Today's Tasks</h2>
-                <div class="card-subtitle">${m.todayCompletedTasks} completed today &middot; ${m.pendingTasks} pending</div>
+                <h2 class="card-title">Today's Task</h2>
+                <div class="card-subtitle">${m.todayCompletedTasks} completed today</div>
               </div>
             </div>
-            <div class="pill-list">
-              ${
-                todayList.length
-                  ? todayList.slice(0, 3).map((t) => `
-                    <div class="pill-row">
-                      <div class="pill-row-left">
-                        <span class="pill-badge ${t.completed ? "done" : ""}">${t.completed ? "✓" : "•"}</span>
-                        <div class="pill-meta">
-                          <div class="pill-name">${esc(t.name)}</div>
-                          <div class="pill-sub">${esc(t.startTime || "--:--")} - ${esc(t.endTime || "--:--")} &middot; ${t.actualHours || 0}h</div>
-                        </div>
-                      </div>
-                      <button type="button" class="pill-action-btn ${t.completed ? "completed" : ""}" data-toggle-daily="${t.id}" title="Toggle completed">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                          <polyline points="20 6 9 17 4 12"></polyline>
-                        </svg>
-                      </button>
-                    </div>
-                  `).join("")
-                  : `<div class="empty-state">No tasks scheduled for today yet. Add tasks in Daily Study Tracker.</div>`
-              }
-            </div>
-            <div class="see-more-row">
-              <button type="button" class="see-more-btn" data-goto="daily">See more &rsaquo;</button>
-            </div>
+            ${focus ? `
+              <div class="dashboard-focus">
+                <h3>${esc(focus.title)}</h3>
+                <p>${esc(focus.detail)}</p>
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  data-start-task="${focus.kind}"
+                  ${focus.kind === "daily" ? `data-task-id="${esc(focus.id)}"` : `data-day="${focus.day}" data-exercise-type="${esc(focus.exerciseType)}"`}
+                >Start</button>
+              </div>
+            ` : `<div class="empty-state">All current Python tasks are complete. Add a daily task or review your roadmap.</div>`}
           </div>
 
           <div class="card">
             <div class="card-header">
-              <div>
-                <h2 class="card-title">Python 28 Days</h2>
-                <div class="card-subtitle">${m.pyCompletedDays}/28 days completed &middot; ${m.pyHours}h logged</div>
-              </div>
+              <h2 class="card-title">Your Learning Snapshot</h2>
             </div>
-            <div class="pill-list">
-              ${
-                pythonFocus.length
-                  ? pythonFocus.map((d) => {
-                    const p = getPythonDayProgress(d);
-                    return `
-                      <div class="pill-row">
-                        <div class="pill-row-left">
-                          <span class="pill-badge ${p.pct === 100 ? "done" : ""}">D${d.day}</span>
-                          <div class="pill-meta">
-                            <div class="pill-name">${esc(d.topic)}</div>
-                            <div class="pill-sub">${p.status} &middot; ${p.pct}% (${p.doneCount}/3)</div>
-                          </div>
-                        </div>
-                        <button type="button" class="pill-action-btn" data-goto="python" title="Open Python 28 Days">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="9 18 15 12 9 6"></polyline>
-                          </svg>
-                        </button>
-                      </div>
-                    `;
-                  }).join("")
-                  : `<div class="empty-state">All 28 days of Python completed!</div>`
-              }
-            </div>
-            <div class="see-more-row">
-              <button type="button" class="see-more-btn" data-goto="python">See more &rsaquo;</button>
+            <div class="dashboard-stats">
+              <div class="metric-pill"><div class="metric-value">${m.streak}</div><div class="metric-label">Day streak</div></div>
+              <div class="metric-pill"><div class="metric-value">${m.codingTasksSolved} / ${m.codingTasksTotal}</div><div class="metric-label">Coding tasks solved</div></div>
+              <div class="metric-pill"><div class="metric-value">${m.totalStudyHours}h</div><div class="metric-label">Study hours</div></div>
+              <div class="metric-pill"><div class="metric-value">${projectsCompleted} / ${state.projects.length}</div><div class="metric-label">Projects completed</div></div>
+              <div class="metric-pill"><div class="metric-value">${certificatesReceived} / ${state.certificates.length}</div><div class="metric-label">Certificates received</div></div>
             </div>
           </div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <h2 class="card-title">My schedule</h2>
-            <span class="card-subtitle">Streak: ${m.streak} day${m.streak === 1 ? "" : "s"} &middot; Total Study: ${m.totalStudyHours} hrs</span>
-          </div>
-          <div class="schedule-body">
-            ${renderMiniCalendar()}
-            <div class="pill-list">
-              <div class="pill-row">
-                <div class="pill-row-left">
-                  <span class="pill-badge">${m.streak}</span>
-                  <div class="pill-meta">
-                    <div class="pill-name">Current Learning Streak</div>
-                    <div class="pill-sub">Consecutive calendar dates with a completed task</div>
-                  </div>
-                </div>
-              </div>
-              <div class="pill-row">
-                <div class="pill-row-left">
-                  <span class="pill-badge">${m.totalStudyHours}h</span>
-                  <div class="pill-meta">
-                    <div class="pill-name">Total Study Hours</div>
-                    <div class="pill-sub">Python 28 Days + Daily Study + Holiday Study</div>
-                  </div>
-                </div>
-              </div>
-              <div class="pill-row">
-                <div class="pill-row-left">
-                  <span class="pill-badge">${m.pendingTasks}</span>
-                  <div class="pill-meta">
-                    <div class="pill-name">Pending Tasks Remaining</div>
-                    <div class="pill-sub">${m.todayCompletedTasks} completed today</div>
-                  </div>
-                </div>
-              </div>
+            <div>
+              <h2 class="card-title">Activity Calendar</h2>
+              <div class="card-subtitle">Green levels reflect completed tasks on each date</div>
             </div>
+          </div>
+          <div class="activity-calendar-wrap">
+            ${renderMiniCalendar()}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Topic Progress</h2>
+              <div class="card-subtitle">${m.pyCompletedDays} of 28 Python days completed</div>
+            </div>
+          </div>
+          <div class="data-list">
+            ${topics.map((topic) => {
+              const pct = Math.max(0, Math.min(100, Number(topic.pct) || 0));
+              return `
+                <div class="subject-row">
+                  <div class="subject-row-head"><span>${esc(topic.name)}</span><strong>${pct}%</strong></div>
+                  <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+                </div>
+              `;
+            }).join("")}
           </div>
         </div>
 
@@ -737,7 +860,7 @@ function renderDashboard() {
         ${renderProgressRing("Python 28 Days", m.pythonPct, "var(--ring-teal)")}
         ${renderProgressRing("Today's Goal", m.todayGoalPct, "var(--ring-gold)")}
         <div class="rail-footer">
-          <button type="button" class="rail-link" data-goto="analytics">See more &rarr;</button>
+          <button type="button" class="rail-link" data-goto="analytics">Open Analytics &rarr;</button>
         </div>
       </aside>
     </div>
@@ -767,7 +890,7 @@ function renderPython28Days() {
         <div class="card-header">
           <div>
             <h2 class="card-title">Python 28 Days Roadmap</h2>
-            <div class="card-subtitle">Learn topic &middot; 5 coding problems &middot; Revision</div>
+            <div class="card-subtitle">Basic, medium, interview coding &amp; theory practice, plus your daily study schedule</div>
           </div>
           <span class="status-chip ${m.pythonPct === 100 ? "completed" : ""}">${m.pythonPct}% Overall</span>
         </div>
@@ -779,7 +902,7 @@ function renderPython28Days() {
           </div>
           <div class="metric-pill">
             <div class="metric-value">${m.pyChecklistDone} / ${m.pyChecklistTotal}</div>
-            <div class="metric-label">Checklist Items</div>
+            <div class="metric-label">Coding &amp; Theory Tasks</div>
           </div>
           <div class="metric-pill">
             <div class="metric-value">${m.pyHours} hrs</div>
@@ -823,20 +946,53 @@ function renderPython28Days() {
                     <span class="status-chip ${badgeCls}">${prog.status}</span>
                   </div>
 
-                  <div class="checklist">
-                    <label class="check-row ${d.checklist.learn ? "checked" : ""}">
-                      <input type="checkbox" data-py-check="${d.day}" data-key="learn" ${d.checklist.learn ? "checked" : ""} />
-                      <span>Learn topic</span>
-                    </label>
-                    <label class="check-row ${d.checklist.problems ? "checked" : ""}">
-                      <input type="checkbox" data-py-check="${d.day}" data-key="problems" ${d.checklist.problems ? "checked" : ""} />
-                      <span>5 coding problems</span>
-                    </label>
-                    <label class="check-row ${d.checklist.revision ? "checked" : ""}">
-                      <input type="checkbox" data-py-check="${d.day}" data-key="revision" ${d.checklist.revision ? "checked" : ""} />
-                      <span>Revision</span>
-                    </label>
+                  <div class="python-exercises">
+                    ${d.exercises.map((exercise) => `
+                      <article class="exercise-card ${exercise.done ? "completed" : ""}" id="python-task-${d.day}-${esc(exercise.type)}">
+                        <div class="exercise-heading">
+                          <h4>${esc(exercise.type)} task</h4>
+                          <button
+                            type="button"
+                            class="btn btn-sm ${exercise.done ? "exercise-done" : ""}"
+                            data-exercise-toggle="${d.day}"
+                            data-exercise-type="${esc(exercise.type)}"
+                            aria-label="${exercise.done ? "Mark incomplete" : "Mark done"}: ${esc(exercise.type)} task"
+                          >${exercise.done ? "Done ✓" : "Done"}</button>
+                        </div>
+                        <p class="exercise-question">${esc(exercise.question)}</p>
+                        <p class="exercise-hint"><strong>Hint:</strong> ${esc(exercise.hint)}</p>
+                        <label class="field exercise-link-field">
+                          <span>GitHub link</span>
+                          <input
+                            class="input"
+                            type="url"
+                            placeholder="https://github.com/..."
+                            value="${esc(exercise.githubLink || "")}"
+                            data-exercise-link="${d.day}"
+                            data-exercise-type="${esc(exercise.type)}"
+                          />
+                        </label>
+                      </article>
+                    `).join("")}
                   </div>
+
+                  <details class="legacy-checklist">
+                    <summary>Earlier learning checklist</summary>
+                    <div class="checklist">
+                      <label class="check-row ${d.checklist.learn ? "checked" : ""}">
+                        <input type="checkbox" data-py-check="${d.day}" data-key="learn" ${d.checklist.learn ? "checked" : ""} />
+                        <span>Learn topic</span>
+                      </label>
+                      <label class="check-row ${d.checklist.problems ? "checked" : ""}">
+                        <input type="checkbox" data-py-check="${d.day}" data-key="problems" ${d.checklist.problems ? "checked" : ""} />
+                        <span>5 coding problems</span>
+                      </label>
+                      <label class="check-row ${d.checklist.revision ? "checked" : ""}">
+                        <input type="checkbox" data-py-check="${d.day}" data-key="revision" ${d.checklist.revision ? "checked" : ""} />
+                        <span>Revision</span>
+                      </label>
+                    </div>
+                  </details>
 
                   <div class="day-progress-row">
                     <div class="progress-track">
@@ -850,7 +1006,7 @@ function renderPython28Days() {
                       Actual hrs:
                       <input type="number" min="0" max="24" step="0.5" value="${d.actualHours}" data-py-hours="${d.day}" />
                     </label>
-                    <span class="card-subtitle">${prog.doneCount}/3 done</span>
+                    <span class="card-subtitle">${prog.doneCount}/${prog.total} done</span>
                   </div>
                 </article>
               `;
@@ -858,15 +1014,19 @@ function renderPython28Days() {
             : `<div class="empty-state">No matching Python days found.</div>`
         }
       </div>
+
+      <div id="embeddedDailyTracker"></div>
     </div>
   `;
+  renderDailyTracker();
 }
 
 // ==========================================================================
 // 3. Daily Study Tracker
 // ==========================================================================
 function renderDailyTracker() {
-  const container = document.getElementById("view-daily");
+  const container = document.getElementById("embeddedDailyTracker") || document.getElementById("view-daily");
+  if (!container) return;
   const q = searchQuery.trim().toLowerCase();
 
   const dayTasks = state.dailyTasks.filter(
@@ -892,7 +1052,7 @@ function renderDailyTracker() {
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Daily Study Timetable</h2>
+            <h2 class="card-title">Daily Study Tracker</h2>
             <div class="card-subtitle">Schedule tasks, track planned vs actual hours</div>
           </div>
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
@@ -966,7 +1126,7 @@ function renderDailyTracker() {
             ${
               dayTasks.length
                 ? dayTasks.map((t) => `
-                  <div class="item-card">
+                  <div class="item-card" data-daily-focus="${esc(t.id)}">
                     <label class="check-row ${t.completed ? "checked" : ""}" style="flex:1; min-width:180px;">
                       <input type="checkbox" data-toggle-daily-cb="${t.id}" ${t.completed ? "checked" : ""} />
                       <div>
@@ -1254,9 +1414,11 @@ function renderSixMonthsRoadmap() {
   const container = document.getElementById("view-roadmap");
   const q = searchQuery.trim().toLowerCase();
 
-  const months = state.roadmap.filter(
-    (m) => !q || m.month.toLowerCase().includes(q) || m.title.toLowerCase().includes(q) || (m.notes || "").toLowerCase().includes(q)
-  );
+  const months = state.roadmap
+    .filter(
+      (m) => !q || m.month.toLowerCase().includes(q) || m.title.toLowerCase().includes(q) || (m.notes || "").toLowerCase().includes(q)
+    )
+    .sort((a, b) => Number(a.id) - Number(b.id));
   const avg = state.roadmap.length
     ? Math.round(state.roadmap.reduce((s, m) => s + (Number(m.progress) || 0), 0) / state.roadmap.length)
     : 0;
@@ -1267,7 +1429,7 @@ function renderSixMonthsRoadmap() {
         <div class="card-header">
           <div>
             <h2 class="card-title">6 Months Learning Roadmap</h2>
-            <div class="card-subtitle">Track monthly milestones and completion percentage</div>
+            <div class="card-subtitle">Topics by month · Set progress to 100% to mark a month Done; all other progress remains Pending</div>
           </div>
           <span class="status-chip ${avg === 100 ? "completed" : ""}">${avg}% Average</span>
         </div>
@@ -1280,8 +1442,8 @@ function renderSixMonthsRoadmap() {
         ${
           months.map((m) => {
             const pct = Math.max(0, Math.min(100, Number(m.progress) || 0));
-            const status = pct === 100 ? "Completed" : pct > 0 ? "In Progress" : "Pending";
-            const cls = pct === 100 ? "completed" : pct > 0 ? "in-progress" : "";
+            const status = pct === 100 ? "Done" : "Pending";
+            const cls = pct === 100 ? "completed" : "";
             return `
               <article class="day-card">
                 <div class="day-card-top">
@@ -1323,6 +1485,10 @@ function renderProjectTracker() {
   const filtered = state.projects.filter(
     (p) => !q || p.name.toLowerCase().includes(q) || p.technology.toLowerCase().includes(q)
   );
+  const filteredMiniProjects = state.projectSchedule.filter(
+    (project) => !q || `week ${project.week}`.includes(q) || (project.name || "").toLowerCase().includes(q)
+  );
+  const miniProjectsCompleted = state.projectSchedule.filter((project) => project.status === "Completed").length;
   const completedCount = state.projects.filter((p) => p.status === "Completed").length;
 
   container.innerHTML = `
@@ -1330,8 +1496,58 @@ function renderProjectTracker() {
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Project Tracker</h2>
-            <div class="card-subtitle">Track builds, tech stacks, deadlines, GitHub &amp; live deployments</div>
+            <h2 class="card-title">Mini Projects Every 2 Weeks</h2>
+            <div class="card-subtitle">A six-month plan with project slots at Weeks 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, and 24</div>
+          </div>
+          <span class="status-chip ${miniProjectsCompleted === state.projectSchedule.length && state.projectSchedule.length ? "completed" : ""}">${miniProjectsCompleted} / ${state.projectSchedule.length} slots complete</span>
+        </div>
+        <div class="roadmap-grid">
+          ${
+            filteredMiniProjects.length
+              ? filteredMiniProjects.map((project) => {
+                const statusClass = project.status === "Completed" ? "completed" : project.status === "In Progress" ? "in-progress" : "";
+                return `
+                  <article class="day-card">
+                    <div class="day-card-top">
+                      <div>
+                        <div class="day-num">Week ${project.week}</div>
+                        <h3 class="day-topic">${esc(project.name || "Mini project")}</h3>
+                      </div>
+                      <span class="status-chip ${statusClass}">${esc(project.status)}</span>
+                    </div>
+                    <div class="field">
+                      <label>Project name</label>
+                      <input class="input" type="text" value="${esc(project.name || "")}" placeholder="Add your project name" data-mini-project-field="name" data-mini-project-id="${esc(project.id)}" />
+                    </div>
+                    <div class="field">
+                      <label>Status</label>
+                      <select class="select" data-mini-project-status="${esc(project.id)}" ${project.name ? "" : "disabled"}>
+                        <option value="Planned" ${project.status === "Planned" ? "selected" : ""}>Planned</option>
+                        <option value="In Progress" ${project.status === "In Progress" ? "selected" : ""}>In Progress</option>
+                        <option value="Completed" ${project.status === "Completed" ? "selected" : ""}>Completed</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label>GitHub link</label>
+                      <input class="input" type="url" value="${esc(project.githubLink || "")}" placeholder="https://github.com/..." data-mini-project-field="githubLink" data-mini-project-id="${esc(project.id)}" />
+                    </div>
+                    <div class="field">
+                      <label>Demo link</label>
+                      <input class="input" type="url" value="${esc(project.demoLink || "")}" placeholder="https://..." data-mini-project-field="demoLink" data-mini-project-id="${esc(project.id)}" />
+                    </div>
+                  </article>
+                `;
+              }).join("")
+              : `<div class="empty-state">No mini project weeks match your search.</div>`
+          }
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Add Another Project</h2>
+            <div class="card-subtitle">Keep tracking projects outside the biweekly mini project plan</div>
           </div>
           <span class="status-chip completed">${completedCount} / ${state.projects.length} Completed</span>
         </div>
@@ -1366,7 +1582,7 @@ function renderProjectTracker() {
             <input class="input" id="projGithub" type="url" placeholder="https://github.com/..." />
           </div>
           <div class="field">
-            <label for="projLive">Live Website Link</label>
+            <label for="projLive">Demo Link</label>
             <input class="input" id="projLive" type="url" placeholder="https://..." />
           </div>
           <div class="field">
@@ -1377,7 +1593,7 @@ function renderProjectTracker() {
 
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title">Projects (${filtered.length})</h3>
+          <h3 class="card-title">Other Projects (${filtered.length})</h3>
         </div>
         <div class="data-list">
           ${
@@ -1397,7 +1613,7 @@ function renderProjectTracker() {
                     </div>
                     <div class="item-actions">
                       ${p.githubLink ? `<a href="${esc(p.githubLink)}" target="_blank" rel="noopener noreferrer" class="link-pill">GitHub</a>` : ""}
-                      ${p.liveLink ? `<a href="${esc(p.liveLink)}" target="_blank" rel="noopener noreferrer" class="link-pill">Live Site</a>` : ""}
+                      ${p.liveLink ? `<a href="${esc(p.liveLink)}" target="_blank" rel="noopener noreferrer" class="link-pill">Demo</a>` : ""}
                       <select class="select" style="width:auto;" data-project-status="${p.id}">
                         <option value="Planned" ${p.status === "Planned" ? "selected" : ""}>Planned</option>
                         <option value="In Progress" ${p.status === "In Progress" ? "selected" : ""}>In Progress</option>
@@ -1411,6 +1627,123 @@ function renderProjectTracker() {
               : `<div class="empty-state">No projects added yet. Add your first project above!</div>`
           }
         </div>
+      </div>
+    </div>
+  `;
+}
+
+function getCompletedLearningItems() {
+  const items = [];
+  const checklistLabels = {
+    learn: "Learn topic",
+    problems: "Coding problems",
+    revision: "Revision"
+  };
+
+  state.pythonDays.forEach((day) => {
+    Object.entries(day.completedDates || {}).forEach(([key, date]) => {
+      if (date && checklistLabels[key]) {
+        items.push({
+          date,
+          title: `Day ${day.day} · ${day.topic} — ${checklistLabels[key]}`
+        });
+      }
+    });
+    (day.exercises || []).forEach((exercise) => {
+      if (exercise.done) {
+        items.push({
+          date: exercise.completedDate || "",
+          title: `Day ${day.day} · ${day.topic} — ${exercise.type}: ${exercise.question}`
+        });
+      }
+    });
+  });
+
+  state.dailyTasks.forEach((task) => {
+    if (task.completed) items.push({ date: task.date || "", title: task.name });
+  });
+  state.projectSchedule.forEach((project) => {
+    if (project.status === "Completed" && project.name) {
+      items.push({ date: "", title: `Mini project: ${project.name} (Week ${project.week})` });
+    }
+  });
+  state.projects.forEach((project) => {
+    if (project.status === "Completed" && project.name) {
+      items.push({ date: "", title: `Project: ${project.name}` });
+    }
+  });
+
+  return items.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+}
+
+function buildLinkedInDraft(day, completedItems) {
+  const heading = day === "wednesday" ? "Wednesday learning update" : "Sunday learning reflection";
+  const items = completedItems.slice(0, 5).map((item) => `- ${item.title}`).join("\n");
+  return `${heading}\n\nRecently completed:\n${items}\n\nOne takeaway: [Add a short reflection]\n\n#LearningInPublic`;
+}
+
+async function copyLinkedInDraft(textarea) {
+  let clipboardError = null;
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+    try {
+      await navigator.clipboard.writeText(textarea.value);
+      return;
+    } catch (error) {
+      clipboardError = error;
+    }
+  }
+
+  if (typeof document.execCommand === "function") {
+    textarea.focus();
+    textarea.select();
+    const copied = document.execCommand("copy");
+    textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+    if (copied) return;
+  }
+
+  throw new Error(clipboardError?.message || "Clipboard access is unavailable in this browser context.");
+}
+
+function renderLinkedInDrafts() {
+  const container = document.getElementById("view-linkedin");
+  const completedItems = getCompletedLearningItems();
+  const days = [
+    { key: "wednesday", label: "Wednesday" },
+    { key: "sunday", label: "Sunday" }
+  ];
+
+  container.innerHTML = `
+    <div class="section-stack">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">LinkedIn Post Drafts</h2>
+            <div class="card-subtitle">Create editable Wednesday and Sunday drafts from completed tracker items.</div>
+          </div>
+          <button type="button" class="btn btn-primary" id="generateLinkedInDrafts" ${completedItems.length ? "" : "disabled"}>
+            Generate drafts
+          </button>
+        </div>
+        <p class="linkedin-note">
+          ${completedItems.length} completed item${completedItems.length === 1 ? "" : "s"} available. Drafts use up to five recent completions; nothing is posted or sent to an AI service.
+        </p>
+        ${uiFeedback.linkedinMsg ? `<div class="auth-message ${uiFeedback.linkedinMsgType || "info"}" role="status">${esc(uiFeedback.linkedinMsg)}</div>` : ""}
+      </div>
+
+      <div class="linkedin-grid">
+        ${days.map(({ key, label }) => {
+          const draft = state.linkedinDrafts[key] || "";
+          return `
+            <article class="card linkedin-draft-card">
+              <div class="card-header">
+                <h3 class="card-title">${label} post</h3>
+                <button type="button" class="btn btn-sm" data-copy-linkedin="${key}" ${draft.trim() ? "" : "disabled"}>Copy</button>
+              </div>
+              <textarea class="textarea linkedin-draft-textarea" id="linkedin-draft-${key}" data-linkedin-draft="${key}" aria-label="${label} LinkedIn post draft" rows="12" placeholder="Generate a draft from completed tasks, or write your own.">${esc(draft)}</textarea>
+              <div class="linkedin-copy-status" id="linkedin-copy-status-${key}" role="status" aria-live="polite"></div>
+            </article>
+          `;
+        }).join("")}
       </div>
     </div>
   `;
@@ -1680,14 +2013,23 @@ function renderSettings() {
 const SECTION_TITLES = {
   dashboard: () => `HELLO, ${(state.settings.userName || "Learner").toUpperCase()}!`,
   python: () => "PYTHON 28 DAYS",
-  daily: () => "DAILY STUDY TRACKER",
   holidays: () => "HOLIDAY TRACKER",
   certificates: () => "FREE CERTIFICATES",
   roadmap: () => "6 MONTHS ROADMAP",
   projects: () => "PROJECT TRACKER",
+  linkedin: () => "LINKEDIN DRAFTS",
   analytics: () => "ANALYTICS",
   settings: () => "SETTINGS"
 };
+
+const MOBILE_MAIN_SECTIONS = ["dashboard", "python", "roadmap", "projects"];
+
+function closeMobileMoreMenu() {
+  const menu = document.getElementById("mobileMoreMenu");
+  const toggle = document.getElementById("mobileMoreToggle");
+  if (menu) menu.hidden = true;
+  if (toggle) toggle.setAttribute("aria-expanded", "false");
+}
 
 function renderCurrentView() {
   const titleEl = document.getElementById("pageTitle");
@@ -1711,11 +2053,11 @@ function renderCurrentView() {
 
   if (activeSection === "dashboard") renderDashboard();
   else if (activeSection === "python") renderPython28Days();
-  else if (activeSection === "daily") renderDailyTracker();
   else if (activeSection === "holidays") renderHolidayTracker();
   else if (activeSection === "certificates") renderFreeCertificates();
   else if (activeSection === "roadmap") renderSixMonthsRoadmap();
   else if (activeSection === "projects") renderProjectTracker();
+  else if (activeSection === "linkedin") renderLinkedInDrafts();
   else if (activeSection === "analytics") renderAnalytics();
   else if (activeSection === "settings") renderSettings();
 }
@@ -1725,6 +2067,8 @@ function switchSection(section) {
   activeSection = section;
   uiFeedback.certError = "";
   uiFeedback.settingsMsg = "";
+  uiFeedback.linkedinMsg = "";
+  uiFeedback.linkedinMsgType = "info";
 
   document.querySelectorAll(".nav-item").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.section === section);
@@ -1732,6 +2076,9 @@ function switchSection(section) {
   document.querySelectorAll(".view").forEach((v) => {
     v.classList.toggle("active", v.id === `view-${section}`);
   });
+  const moreToggle = document.getElementById("mobileMoreToggle");
+  if (moreToggle) moreToggle.classList.toggle("active", !MOBILE_MAIN_SECTIONS.includes(section));
+  closeMobileMoreMenu();
 
   renderCurrentView();
 }
@@ -1740,9 +2087,86 @@ function switchSection(section) {
 // Global Event Delegation
 // ==========================================================================
 document.addEventListener("click", async (e) => {
+  const moreToggle = e.target.closest("#mobileMoreToggle");
+  if (moreToggle) {
+    const menu = document.getElementById("mobileMoreMenu");
+    if (menu) {
+      menu.hidden = !menu.hidden;
+      moreToggle.setAttribute("aria-expanded", String(!menu.hidden));
+    }
+    return;
+  }
+
+  const menu = document.getElementById("mobileMoreMenu");
+  if (menu && !menu.hidden && !e.target.closest("#mobileMoreMenu")) {
+    closeMobileMoreMenu();
+  }
+
   const navBtn = e.target.closest(".nav-item");
   if (navBtn) {
     switchSection(navBtn.dataset.section);
+    return;
+  }
+
+  if (e.target.closest("#generateLinkedInDrafts")) {
+    const completedItems = getCompletedLearningItems();
+    if (!completedItems.length) {
+      uiFeedback.linkedinMsg = "Complete a tracker item before generating a draft.";
+      uiFeedback.linkedinMsgType = "error";
+      renderLinkedInDrafts();
+      return;
+    }
+
+    state.linkedinDrafts = {
+      wednesday: buildLinkedInDraft("wednesday", completedItems),
+      sunday: buildLinkedInDraft("sunday", completedItems)
+    };
+    saveState();
+    uiFeedback.linkedinMsg = "Drafts generated from completed tracker items. Edit them before copying.";
+    uiFeedback.linkedinMsgType = "success";
+    renderLinkedInDrafts();
+    return;
+  }
+
+  const copyLinkedInBtn = e.target.closest("[data-copy-linkedin]");
+  if (copyLinkedInBtn) {
+    const day = copyLinkedInBtn.dataset.copyLinkedin;
+    const draft = document.getElementById(`linkedin-draft-${day}`);
+    const status = document.getElementById(`linkedin-copy-status-${day}`);
+    if (!draft || !status || !["wednesday", "sunday"].includes(day)) return;
+
+    try {
+      await copyLinkedInDraft(draft);
+      status.textContent = "Copied to clipboard.";
+    } catch (error) {
+      status.textContent = `Copy failed: ${error.message || "Clipboard access was denied."}`;
+    }
+    return;
+  }
+
+  const startTaskBtn = e.target.closest("[data-start-task]");
+  if (startTaskBtn) {
+    searchQuery = "";
+    const searchInput = document.getElementById("globalSearch");
+    if (searchInput) searchInput.value = "";
+    pythonFilter = "all";
+
+    if (startTaskBtn.dataset.startTask === "daily") {
+      const taskId = startTaskBtn.dataset.taskId;
+      selectedDailyDate = getTodayISO();
+      switchSection("python");
+      setTimeout(() => {
+        const taskElement = Array.from(document.querySelectorAll("[data-daily-focus]"))
+          .find((element) => element.dataset.dailyFocus === taskId);
+        taskElement?.scrollIntoView?.({ behavior: "smooth", block: "center" });
+      }, 0);
+    } else {
+      const targetId = `python-task-${startTaskBtn.dataset.day}-${startTaskBtn.dataset.exerciseType}`;
+      switchSection("python");
+      setTimeout(() => {
+        document.getElementById(targetId)?.scrollIntoView?.({ behavior: "smooth", block: "center" });
+      }, 0);
+    }
     return;
   }
 
@@ -1761,11 +2185,11 @@ document.addEventListener("click", async (e) => {
     return;
   }
 
-  // Dashboard calendar click opens that date in Daily Study Tracker
+  // Dashboard calendar click opens that date in the embedded Daily Study Tracker
   const calDayBtn = e.target.closest("[data-cal-date]");
   if (calDayBtn) {
     selectedDailyDate = calDayBtn.dataset.calDate;
-    switchSection("daily");
+    switchSection("python");
     return;
   }
 
@@ -1780,6 +2204,19 @@ document.addEventListener("click", async (e) => {
   if (pyFilterBtn) {
     pythonFilter = pyFilterBtn.dataset.pyFilter;
     renderPython28Days();
+    return;
+  }
+
+  const exerciseToggle = e.target.closest("[data-exercise-toggle]");
+  if (exerciseToggle) {
+    const day = state.pythonDays.find((item) => item.day === Number(exerciseToggle.dataset.exerciseToggle));
+    const exercise = day?.exercises.find((item) => item.type === exerciseToggle.dataset.exerciseType);
+    if (exercise) {
+      exercise.done = !exercise.done;
+      exercise.completedDate = exercise.done ? getTodayISO() : "";
+      saveState();
+      renderCurrentView();
+    }
     return;
   }
 
@@ -2025,10 +2462,24 @@ document.addEventListener("click", async (e) => {
     renderSettings();
     return;
   }
+});
 
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeMobileMoreMenu();
 });
 
 document.addEventListener("change", (e) => {
+  const exerciseLink = e.target.closest("[data-exercise-link]");
+  if (exerciseLink) {
+    const day = state.pythonDays.find((item) => item.day === Number(exerciseLink.dataset.exerciseLink));
+    const exercise = day?.exercises.find((item) => item.type === exerciseLink.dataset.exerciseType);
+    if (exercise) {
+      exercise.githubLink = exerciseLink.value.trim();
+      saveState();
+    }
+    return;
+  }
+
   // Python 28 Days checklist checkbox
   const pyCheck = e.target.closest("[data-py-check]");
   if (pyCheck) {
@@ -2145,6 +2596,41 @@ document.addEventListener("change", (e) => {
     return;
   }
 
+  const miniProjectField = e.target.closest("[data-mini-project-field]");
+  if (miniProjectField) {
+    const project = state.projectSchedule.find((item) => item.id === miniProjectField.dataset.miniProjectId);
+    const fieldMap = { name: "name", githubLink: "githubLink", demoLink: "demoLink" };
+    const field = fieldMap[miniProjectField.dataset.miniProjectField];
+    if (project && field) {
+      project[field] = miniProjectField.value.trim();
+      saveState();
+      if (field === "name") {
+        const card = miniProjectField.closest(".day-card");
+        const title = card?.querySelector(".day-topic");
+        if (title) title.textContent = project.name || "Mini project";
+        const status = card?.querySelector("[data-mini-project-status]");
+        if (status) status.disabled = !project.name;
+      }
+    }
+    return;
+  }
+
+  const miniProjectStatus = e.target.closest("[data-mini-project-status]");
+  if (miniProjectStatus) {
+    const project = state.projectSchedule.find((item) => item.id === miniProjectStatus.dataset.miniProjectStatus);
+    if (project) {
+      if (miniProjectStatus.value !== "Planned" && !project.name) {
+        alert("Add a project name before changing its status.");
+        renderProjectTracker();
+        return;
+      }
+      project.status = miniProjectStatus.value;
+      saveState();
+      renderProjectTracker();
+    }
+    return;
+  }
+
   // Project status dropdown
   const projStatus = e.target.closest("[data-project-status]");
   if (projStatus) {
@@ -2155,6 +2641,18 @@ document.addEventListener("change", (e) => {
       renderProjectTracker();
     }
   }
+});
+
+document.addEventListener("input", (e) => {
+  const draftField = e.target.closest("[data-linkedin-draft]");
+  if (!draftField) return;
+  const day = draftField.dataset.linkedinDraft;
+  if (!["wednesday", "sunday"].includes(day)) return;
+
+  state.linkedinDrafts[day] = draftField.value;
+  saveState();
+  const copyButton = document.querySelector(`[data-copy-linkedin="${day}"]`);
+  if (copyButton) copyButton.disabled = !draftField.value.trim();
 });
 
 document.addEventListener("submit", (e) => {
