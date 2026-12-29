@@ -1,14 +1,26 @@
-# My Personal Learning Tracker
+# Personal Learning Tracker
 
-A website to track my study progress.
+A web app to plan and track my Python learning, practise daily and push my code to GitHub.
+
+## Dashboard
+![Learning tracker dashboard](screenshots/dashboard.png)
+
+Shows today's task, day streak, coding tasks solved, activity calendar and topic progress.
 
 ## Features
-- Dashboard
-- Python 28 Days challenge
-- Daily study and holiday trackers
-- Free certificate tracker
-- 6-month learning roadmap
-- Project tracker
+- Login and per-user progress
+- Python 28 Days: basic, medium, interview and theory tasks
+- Run Python in the browser
+- Push Day 1 solutions to GitHub
+- Dashboard, project tracker and LinkedIn drafts
 
-## Status
-In progress. New features are being added.
+## Tech Stack
+HTML, CSS, JavaScript, Supabase (Auth, Database, Edge Functions), Pyodide
+
+## Run Locally
+    python -m http.server 5500 --bind 127.0.0.1
+
+Open http://localhost:5500
+
+## Note
+Built with help from AI coding tools. The app needs a Supabase project; GitHub push also needs an Edge Function and a token stored in Supabase secrets.
