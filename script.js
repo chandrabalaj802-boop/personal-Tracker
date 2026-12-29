@@ -53,61 +53,191 @@ const PREVIOUS_PYTHON_WEEK_ONE_TOPICS = [
 
 const PYTHON_WEEK_ONE_EXERCISES = {
   1: [
-    { type: "basic", question: "Ask for a name and age, then print a sentence containing both.", hint: "Use input() twice and include both values in an f-string." },
-    { type: "medium", question: "Read two numbers and print their sum, difference, product, and quotient.", hint: "Convert each input to float before doing arithmetic." },
-    { type: "interview", question: "Read two values and swap them without using a third variable.", hint: "Python supports simultaneous assignment." },
+    { type: "basic", question: "Ask for a name and age, then print a sentence containing both.", hint: "Use input() twice and include both values in an f-string.", sampleInput: "Mira\n20", sampleOutput: "Mira is 20 years old." },
+    { type: "medium", question: "Read two numbers and print their sum, difference, product, and quotient.", hint: "Convert each input to float before doing arithmetic.", sampleInput: "8\n2", sampleOutput: "Sum: 10.0\nDifference: 6.0\nProduct: 16.0\nQuotient: 4.0" },
+    { type: "interview", question: "Read two values and swap them without using a third variable.", hint: "Python supports simultaneous assignment.", sampleInput: "Ada\nLin", sampleOutput: "Lin\nAda" },
     { type: "theory", question: "What is a variable, and what type of value does input() return?", hint: "Think about names that refer to values and text entered at the prompt." }
   ],
   2: [
-    { type: "basic", question: "Read a number and print its square and remainder when divided by 3.", hint: "Use ** for the square and % for the remainder." },
-    { type: "medium", question: "Read a number of minutes and convert it to hours and remaining minutes.", hint: "Use // for whole hours and % for leftover minutes." },
-    { type: "interview", question: "Read an integer and report whether it is divisible by both 3 and 5.", hint: "Combine two modulo checks with and." },
+    { type: "basic", question: "Read a number and print its square and remainder when divided by 3.", hint: "Use ** for the square and % for the remainder.", sampleInput: "7", sampleOutput: "Square: 49\nRemainder: 1" },
+    { type: "medium", question: "Read a number of minutes and convert it to hours and remaining minutes.", hint: "Use // for whole hours and % for leftover minutes.", sampleInput: "135", sampleOutput: "2 hours and 15 minutes" },
+    { type: "interview", question: "Read an integer and report whether it is divisible by both 3 and 5.", hint: "Combine two modulo checks with and.", sampleInput: "45", sampleOutput: "True" },
     { type: "theory", question: "How do arithmetic, comparison, and logical operators differ?", hint: "Compare the values each operator category produces." }
   ],
   3: [
-    { type: "basic", question: "Read an integer and print whether it is positive, negative, or zero.", hint: "Use if, elif, and else to cover all three cases." },
-    { type: "medium", question: "Read a year and determine whether it is a leap year.", hint: "A leap year is divisible by 400, or divisible by 4 but not by 100." },
-    { type: "interview", question: "Print FizzBuzz from 1 to 30: use Fizz for multiples of 3, Buzz for 5, and FizzBuzz for both.", hint: "Check divisibility by both 3 and 5 before checking either one alone." },
+    { type: "basic", question: "Read an integer and print whether it is positive, negative, or zero.", hint: "Use if, elif, and else to cover all three cases.", sampleInput: "-4", sampleOutput: "Negative" },
+    { type: "medium", question: "Read a year and determine whether it is a leap year.", hint: "A leap year is divisible by 400, or divisible by 4 but not by 100.", sampleInput: "2000", sampleOutput: "Leap year" },
+    { type: "interview", question: "Read n and print FizzBuzz from 1 through n: use Fizz for multiples of 3, Buzz for 5, and FizzBuzz for both.", hint: "Check divisibility by both 3 and 5 before checking either one alone.", sampleInput: "15", sampleOutput: "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz" },
     { type: "theory", question: "When should you use if, elif, and else in a conditional?", hint: "Consider how Python chooses which branch to run." }
   ],
   4: [
-    { type: "basic", question: "Use a for loop to print the integers from 1 through 10.", hint: "The stop value in range() is excluded." },
-    { type: "medium", question: "Read n and use a for loop to calculate the sum from 1 through n.", hint: "Start a running total at zero before the loop." },
-    { type: "interview", question: "Read an integer and determine whether it is prime using a for loop.", hint: "You only need to test divisors up to the square root of the number." },
+    { type: "basic", question: "Read n and use a for loop to print the integers from 1 through n.", hint: "The stop value in range() is excluded.", sampleInput: "5", sampleOutput: "1\n2\n3\n4\n5" },
+    { type: "medium", question: "Read n and use a for loop to calculate the sum from 1 through n.", hint: "Start a running total at zero before the loop.", sampleInput: "5", sampleOutput: "15" },
+    { type: "interview", question: "Read an integer and determine whether it is prime using a for loop.", hint: "You only need to test divisors up to the square root of the number.", sampleInput: "29", sampleOutput: "True" },
     { type: "theory", question: "What values does range(start, stop, step) produce?", hint: "Pay attention to whether stop is included." }
   ],
   5: [
-    { type: "basic", question: "Use a while loop to print a countdown from 5 to 1.", hint: "Decrease the counter each time through the loop." },
-    { type: "medium", question: "Keep asking for numbers until the user enters 0, then print their total.", hint: "Update both the total and the sentinel-controlled loop condition." },
-    { type: "interview", question: "Read a positive integer and reverse its digits using a while loop.", hint: "Use % 10 to get the last digit and // 10 to remove it." },
+    { type: "basic", question: "Read n and use a while loop to print a countdown from n to 1.", hint: "Decrease the counter each time through the loop.", sampleInput: "5", sampleOutput: "5\n4\n3\n2\n1" },
+    { type: "medium", question: "Keep asking for numbers until the user enters 0, then print their total.", hint: "Update both the total and the sentinel-controlled loop condition.", sampleInput: "4\n3\n-2\n0", sampleOutput: "5" },
+    { type: "interview", question: "Read a positive integer and reverse its digits using a while loop.", hint: "Use % 10 to get the last digit and // 10 to remove it.", sampleInput: "1200", sampleOutput: "21" },
     { type: "theory", question: "What can cause a while loop to run forever, and how can you prevent it?", hint: "Check that the loop condition can eventually become false." }
   ],
   6: [
-    { type: "basic", question: "Read a sentence and print its character count and uppercase version.", hint: "Try len() and the string upper() method." },
-    { type: "medium", question: "Count how many vowels appear in a sentence, ignoring letter case.", hint: "Normalize the text and test each character against a vowel string." },
-    { type: "interview", question: "Return the first character in a string that appears only once; report when none exists.", hint: "Count characters first, then scan the original string in order." },
+    { type: "basic", question: "Read a sentence and print its character count and uppercase version.", hint: "Try len() and the string upper() method.", sampleInput: "hello", sampleOutput: "Length: 5\nUppercase: HELLO" },
+    { type: "medium", question: "Count how many vowels appear in a sentence, ignoring letter case.", hint: "Normalize the text and test each character against a vowel string.", sampleInput: "Education", sampleOutput: "5" },
+    { type: "interview", question: "Return the first character in a string that appears only once; report when none exists.", hint: "Count characters first, then scan the original string in order.", sampleInput: "swiss", sampleOutput: "w" },
     { type: "theory", question: "Are Python strings mutable? What does slicing return?", hint: "Consider whether changing one character modifies the original string." }
   ],
   7: [
-    { type: "basic", question: "Read three numbers and print their sum, average, and largest value.", hint: "Combine numeric conversion, arithmetic, and max()." },
-    { type: "medium", question: "Read a sentence and build a dictionary containing the count of each word.", hint: "Split the sentence into words and increment a dictionary count." },
-    { type: "interview", question: "Given a list of integers, find the second-largest distinct value without sorting.", hint: "Track the largest and second-largest values in one pass." },
+    { type: "basic", question: "Read three numbers and print their sum, average, and largest value.", hint: "Combine numeric conversion, arithmetic, and max().", sampleInput: "3\n5\n7", sampleOutput: "Sum: 15\nAverage: 5.0\nLargest: 7" },
+    { type: "medium", question: "Read a sentence and build a dictionary containing the count of each word.", hint: "Split the sentence into words and increment a dictionary count.", sampleInput: "red blue red", sampleOutput: "{'red': 2, 'blue': 1}" },
+    { type: "interview", question: "Given a list of integers, find the second-largest distinct value without sorting.", hint: "Track the largest and second-largest values in one pass.", sampleInput: "5 1 7 7 3", sampleOutput: "5" },
     { type: "theory", question: "Explain how variables, operators, conditionals, loops, and strings can work together in a program.", hint: "Describe a small program that reads text, makes a decision, and repeats work." }
   ]
 };
 
+function pythonExercise(type, question, hint, sampleInput = "", sampleOutput = "") {
+  return { type, question, hint, sampleInput, sampleOutput };
+}
+
+const PYTHON_TOPIC_EXERCISES = {
+  8: [
+    pythonExercise("basic", "Read a line, remove surrounding spaces, and print it in title case.", "Chain strip() and title() on the input string.", "  python strings  ", "Python Strings"),
+    pythonExercise("medium", "Normalize an email address by trimming spaces and converting it to lowercase.", "Use strip() before lower().", "  Ada.Lovelace@Example.COM  ", "ada.lovelace@example.com"),
+    pythonExercise("interview", "Find the length of the longest substring with no repeated characters.", "Use a sliding window and a map of each character's latest index.", "abcabcbb", "3"),
+    pythonExercise("theory", "Why are Python strings immutable, and how do methods such as replace() produce changed text?", "Explain the difference between returning a new string and mutating the original.")
+  ],
+  9: [
+    pythonExercise("basic", "Read space-separated integers and print a list containing their squares.", "Convert each split token to int, then use a list comprehension.", "1 2 3 4", "[1, 4, 9, 16]"),
+    pythonExercise("medium", "Remove duplicate values from a list while preserving their first-seen order.", "Track values already seen; do not convert the result directly to a set.", "3 1 3 2 1", "[3, 1, 2]"),
+    pythonExercise("interview", "Find the largest sum of any contiguous subarray.", "Keep a running best subarray sum as you scan the numbers once.", "-2 1 -3 4 -1 2 1 -5 4", "6"),
+    pythonExercise("theory", "How do list indexing, slicing, mutability, and aliasing affect a list?", "Compare assigning a second name to a list with making a copy.")
+  ],
+  10: [
+    pythonExercise("basic", "Read two coordinate values, unpack them into x and y, and print both labels.", "A tuple can be unpacked into matching variables.", "4 7", "x=4, y=7"),
+    pythonExercise("medium", "Print the sorted common values from two space-separated integer sets.", "Use set intersection and sort the result for consistent output.", "1 2 2 3 5\n2 3 4", "[2, 3]"),
+    pythonExercise("interview", "Given a list and target, print the indices of two values that add to the target; assume one answer.", "Store previously seen values and their indices in a dictionary.", "2 7 11 15\n9", "0 1"),
+    pythonExercise("theory", "When would you choose a tuple instead of a list, and what uniqueness behavior do sets provide?", "Mention immutability, hashability, and duplicate removal.")
+  ],
+  11: [
+    pythonExercise("basic", "Count each word in a line and print the resulting dictionary.", "Use a dictionary and increment a count for each word.", "red blue red", "{'red': 2, 'blue': 1}"),
+    pythonExercise("medium", "Read two JSON dictionaries and merge them by adding values for duplicate keys.", "Use json.loads() and accumulate the second dictionary into the first.", "{\"a\": 2, \"b\": 1}\n{\"a\": 3, \"c\": 4}", "{'a': 5, 'b': 1, 'c': 4}"),
+    pythonExercise("interview", "Group words that are anagrams, keeping groups and words in their original encounter order.", "Use a sorted-letter tuple as the dictionary key.", "eat tea tan ate nat bat", "[['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]"),
+    pythonExercise("theory", "Why must dictionary keys be hashable, and how does dict.get() help when a key may be absent?", "Contrast a missing-key lookup with get(key, default).")
+  ],
+  12: [
+    pythonExercise("basic", "Write a celsius_to_fahrenheit(value) function and print the converted temperature.", "Return value * 9 / 5 + 32 from the function.", "20", "68.0"),
+    pythonExercise("medium", "Write a function that accepts numbers and returns their total and average.", "Keep calculation inside the function and return both results.", "2 5 8", "Total: 15\nAverage: 5.0"),
+    pythonExercise("interview", "Write a function that returns the indices of two list values adding to a target, or an empty list if none exist.", "Use a dictionary of previously seen values for a one-pass solution.", "2 7 11 15\n9", "[0, 1]"),
+    pythonExercise("theory", "What is the difference between printing and returning from a function, and where are local variables available?", "Describe what the caller receives and the lifetime of a local name.")
+  ],
+  13: [
+    pythonExercise("basic", "Write greet(name, greeting='Hello') and print the default greeting for the supplied name.", "Use a default parameter and an f-string.", "Ada", "Hello, Ada!"),
+    pythonExercise("medium", "Write average(*numbers) and return the average of all supplied values.", "The * parameter collects positional arguments into a tuple.", "1 2 3 4", "2.5"),
+    pythonExercise("interview", "Sort student name-score pairs by score descending, then name ascending for ties.", "Pass a key function or lambda to sorted().", "Ava 90\nBen 85\nMia 90", "Ava\nMia\nBen"),
+    pythonExercise("theory", "How do positional arguments, keyword arguments, *args, **kwargs, and lambda expressions differ?", "Give one use case for each and explain the scope of a function parameter.")
+  ],
+  14: [
+    pythonExercise("basic", "Store one name and phone number in a contact dictionary, then print the phone number.", "Use the name as a key and the phone number as its value.", "Maya\n555-0101", "555-0101"),
+    pythonExercise("medium", "Read n contact name/number pairs, then search for a requested name and print its number or Not found.", "Build the dictionary before looking up the final input name.", "2\nMaya 555-0101\nAri 555-0102\nAri", "555-0102"),
+    pythonExercise("interview", "Process ADD, DELETE, and SEARCH commands for a contact book; SEARCH prints the number or Not found.", "Split each command into fields and keep all contact operations in a dictionary.", "4\nADD Maya 555\nADD Ari 777\nDELETE Maya\nSEARCH Ari", "777"),
+    pythonExercise("theory", "What operations make a contact book CRUD application, and why separate input, validation, and storage logic?", "Identify create, read, update, and delete behaviors.")
+  ],
+  15: [
+    pythonExercise("basic", "Create and print a list of squares using a list comprehension.", "Put the expression before the for clause.", "1 2 3 4", "[1, 4, 9, 16]"),
+    pythonExercise("medium", "Build a dictionary mapping each even input integer to its square using a dictionary comprehension.", "Add an if filter after the for clause.", "1 2 3 4 5 6", "{2: 4, 4: 16, 6: 36}"),
+    pythonExercise("interview", "Flatten a matrix with a nested list comprehension and keep only values greater than a threshold.", "Use one for clause per nesting level, followed by the filter.", "1 2 3\n4 5 6\n3", "[4, 5, 6]"),
+    pythonExercise("theory", "In what order are the expression, for clauses, and if filters evaluated in a comprehension?", "Compare a comprehension with the equivalent nested loop.")
+  ],
+  16: [
+    pythonExercise("basic", "Import math and print the square root of an integer.", "Use math.sqrt() rather than writing your own square-root function.", "81", "9.0"),
+    pythonExercise("medium", "Import statistics and print the median of space-separated numbers.", "Convert the input values to numbers before calling median().", "1 5 3 2", "2.5"),
+    pythonExercise("interview", "Use collections.Counter to print the most frequent word and its count; break ties alphabetically.", "Sort by negative count and then by the word.", "red blue red blue red green", "red 3"),
+    pythonExercise("theory", "What is the difference between a module and a package, and what does the __name__ == '__main__' guard do?", "Explain how imports and direct script execution differ.")
+  ],
+  17: [
+    pythonExercise("basic", "Read a count and that many lines, write them to notes.txt, then print the file contents.", "Use with open(..., 'w') and write a newline after each line.", "3\nfirst\nsecond\nthird", "first\nsecond\nthird"),
+    pythonExercise("medium", "Write n text lines to journal.txt, reopen it, and print the line and word counts.", "Use readlines() and split() after reading the file.", "3\nred blue\nblue green\nred", "Lines: 3\nWords: 5"),
+    pythonExercise("interview", "Copy nonblank input lines to clean.txt, then print the cleaned lines in order.", "Strip each line to test whether it is blank, but write the original text trimmed.", "5\nalpha\n\nbeta\n  \ngamma", "alpha\nbeta\ngamma"),
+    pythonExercise("theory", "Why should files be opened with a context manager, and how do read, write, and append modes differ?", "Consider automatic closing and whether existing file contents are retained.")
+  ],
+  18: [
+    pythonExercise("basic", "Convert the input to an integer; print Valid and the value, or Invalid if conversion fails.", "Catch ValueError around int().", "42", "Valid: 42"),
+    pythonExercise("medium", "Read two values and divide them, handling invalid numbers and division by zero with clear messages.", "Catch ValueError and ZeroDivisionError separately.", "12\n3", "4.0"),
+    pythonExercise("interview", "Parse comma-separated tokens, sum valid integers, and report how many tokens were invalid.", "Catch ValueError per token so one bad value does not stop the rest.", "10, x, 5, -2", "Sum: 13\nInvalid: 1"),
+    pythonExercise("theory", "How do try, except, else, and finally cooperate, and when should an exception be caught?", "Explain why catching a specific exception is safer than catching everything.")
+  ],
+  19: [
+    pythonExercise("basic", "Parse one JSON object and print its name field.", "Use json.loads() to deserialize the input string.", "{\"name\": \"Ada\", \"active\": true}", "Ada"),
+    pythonExercise("medium", "Read a count followed by that many CSV lines (including the header); print the average score.", "Use csv.DictReader with io.StringIO after collecting the specified number of lines.", "3\nname,score\nAda,8\nBo,6", "Average: 7.0"),
+    pythonExercise("interview", "Read JSON expense records and print total amount per category as sorted JSON.", "Accumulate amounts by category and pass sort_keys=True to json.dumps().", "[{\"category\":\"food\",\"amount\":5},{\"category\":\"book\",\"amount\":3},{\"category\":\"food\",\"amount\":2}]", "{\"book\": 3, \"food\": 7}"),
+    pythonExercise("theory", "How do JSON and CSV represent data differently, and what is serialization?", "Mention nested structures, tabular rows, and converting between text and Python values.")
+  ],
+  20: [
+    pythonExercise("basic", "Write a recursive factorial function and print n factorial for a nonnegative input.", "Use 1 as the base result for 0 and 1.", "5", "120"),
+    pythonExercise("medium", "Use recursion to return the sum of the digits of a nonnegative integer.", "The last digit is n % 10; the remaining number is n // 10.", "507", "12"),
+    pythonExercise("interview", "Implement recursive binary search on a sorted list; print the index of the target or -1.", "Shrink the low/high interval at every recursive call.", "1 3 5 7 9\n7", "3"),
+    pythonExercise("theory", "What are a recursive function's base case and recursive case, and what happens if the base case is missing?", "Relate each call to the call stack and eventual termination.")
+  ],
+  21: [
+    pythonExercise("basic", "Read n category/amount expense records, save them to expenses.csv, then print the total amount.", "Use csv.writer and Decimal or float consistently when reading the saved rows.", "3\nfood 12.5\nbook 8.0\nfood 2.5", "Total: 23.0"),
+    pythonExercise("medium", "Save expense records to CSV, reload them, and print totals grouped by category.", "Accumulate each loaded row by category.", "3\nfood 12.5\nbook 8.0\nfood 2.5", "book: 8.0\nfood: 15.0"),
+    pythonExercise("interview", "Read expense rows from CSV and report the category with the largest total and the overall total.", "Aggregate first; use max() on the category totals.", "3\nfood 12.5\nbook 8.0\nfood 2.5", "Top category: food\nOverall: 23.0"),
+    pythonExercise("theory", "How should an expense tracker validate amounts and separate input, calculations, and file persistence?", "Consider malformed rows, negative amounts, and keeping calculations testable.")
+  ],
+  22: [
+    pythonExercise("basic", "Create a Rectangle class initialized with width and height; print its area and perimeter.", "Add methods that calculate area and perimeter from instance attributes.", "3\n4", "Area: 12\nPerimeter: 14"),
+    pythonExercise("medium", "Create a BankAccount class; read the starting balance, deposit amount, and withdrawal amount, then print the final balance.", "Keep the balance on the instance and update it through deposit() and withdraw() methods.", "100\n25\n40", "Balance: 85"),
+    pythonExercise("interview", "Create a Student class that stores grades and reports the average and pass status (average >= 60).", "Put the average calculation in a method and compare it with 60.", "80 70 90", "Average: 80.0\nPassed: True"),
+    pythonExercise("theory", "What are a class, an instance, an attribute, and a method?", "Use a class with per-object data as an example.")
+  ],
+  23: [
+    pythonExercise("basic", "Create a Book class whose constructor stores title and page count; print the formatted summary.", "Use __init__ to assign instance attributes.", "Dune\n412", "Dune (412 pages)"),
+    pythonExercise("medium", "Create a ShoppingCart class with add_item(name, price, quantity) and total(); print the total.", "Store each line item and calculate the total in a method.", "2\npen 2 3\nbook 10 1", "Total: 16"),
+    pythonExercise("interview", "Read initial copies, checkout attempts, and returns; use a BookCopy class that never allows negative available copies.", "Initialize the copy count and keep checkout/return rules in methods.", "1\n2\n1", "Available copies: 1"),
+    pythonExercise("theory", "What does __init__ initialize, why do instance methods receive self, and how do methods use instance state?", "Trace how two instances can hold different attribute values.")
+  ],
+  24: [
+    pythonExercise("basic", "Create a Shape base class and a Rectangle subclass that overrides area(); print the rectangle area.", "Call the subclass method through a Rectangle instance.", "3\n4", "12"),
+    pythonExercise("medium", "Create Dog and Cat subclasses that override speak(), then call speak() on each through a shared list.", "The same method call can produce different behavior by object type.", "2\nDog\nCat", "Woof\nMeow"),
+    pythonExercise("interview", "Implement StandardDiscount and StudentDiscount with a shared final_price() method; student discount is 20%.", "Call the overridden method without branching on the concrete class.", "student\n100", "Final price: 80.0"),
+    pythonExercise("theory", "How do inheritance, method overriding, and polymorphism work together?", "Explain how a common interface lets callers use different subclass implementations.")
+  ],
+  25: [
+    pythonExercise("basic", "Create a BankAccount with a balance property and deposit(); reject negative deposits.", "Keep the stored balance private by convention and validate in the method.", "100\n25", "Balance: 125"),
+    pythonExercise("medium", "Define an abstract Shape with area(), implement Circle and Rectangle, and print each area's result.", "Use abc.ABC and @abstractmethod for the interface.", "2\ncircle 1\nrectangle 2 3", "3.14\n6"),
+    pythonExercise("interview", "Create an InventoryItem with a price property that rejects negative values and keeps the previous price.", "Validate in the property setter before assigning the internal value.", "10\n-2", "Price: 10"),
+    pythonExercise("theory", "What do encapsulation and abstraction provide, and how do Python properties and abstract base classes support them?", "Distinguish a public interface from internal representation.")
+  ],
+  26: [
+    pythonExercise("basic", "Write a generator that yields even numbers from 1 through n and print the collected values.", "Use yield inside a loop and collect the generator with list().", "8", "[2, 4, 6, 8]"),
+    pythonExercise("medium", "Write a Fibonacci generator and print its first n values.", "Keep only the previous two values and yield one at a time.", "6", "[0, 1, 1, 2, 3, 5]"),
+    pythonExercise("interview", "Write a decorator that counts calls to a function; call add(2, 3) n times and print the result and count.", "Keep the count in the wrapper's closure and return the wrapped function's result.", "3", "Result: 5\nCalls: 3"),
+    pythonExercise("theory", "How do iterators, generators, and decorators differ, and why can lazy generation save memory?", "Mention __iter__/__next__, yield, and wrapping a callable.")
+  ],
+  27: [
+    pythonExercise("basic", "Parse a JSON API-style response and print the name from each item.", "Treat the provided JSON as a response body and use json.loads().", "{\"items\":[{\"name\":\"Python\"},{\"name\":\"Django\"}]}", "Python\nDjango"),
+    pythonExercise("medium", "Read an HTTP status code and JSON body; print the temperature and unit only for a successful 200 response.", "Check the status before parsing and use json.loads() for the body.", "200\n{\"temperature\":21,\"unit\":\"C\"}", "Temperature: 21 C"),
+    pythonExercise("interview", "Use urllib.parse.urlencode() to append a q parameter to the supplied API URL.", "Build a query dictionary and encode it instead of concatenating raw user text.", "https://api.example.test/search\npython basics", "https://api.example.test/search?q=python+basics"),
+    pythonExercise("theory", "What problem does a virtual environment solve, how does pip use it, and how should API credentials be kept out of source control?", "Relate package isolation to reproducible projects and secrets to environment configuration.")
+  ],
+  28: [
+    pythonExercise("basic", "Read book records into a catalog keyed by ISBN, then search for an ISBN and print its title and copy count.", "Use the ISBN as a dictionary key and handle a missing lookup.", "2\n001 Dune 3\n002 Foundation 2\n001", "Dune: 3"),
+    pythonExercise("medium", "Process ADD and BORROW commands for a title-based catalog; borrowing must not reduce copies below zero.", "Update the available-copy count only when a copy exists.", "3\nADD Dune 2\nBORROW Dune\nBORROW Dune", "Available copies: 0"),
+    pythonExercise("interview", "Create a Library class with add_book(), borrow(), and return_book(); read a title and copy count, then perform one borrow and one return.", "Keep catalog state inside the object and make each method report success or failure.", "Dune\n1", "Borrowed: True\nReturned: True\nAvailable copies: 1"),
+    pythonExercise("theory", "How would you divide a library management system into book, member, loan, and storage responsibilities?", "Describe the data each part owns and how invalid borrowing should be handled.")
+  ]
+};
+
 function createPythonExercises(day, topic) {
-  const weekOne = PYTHON_WEEK_ONE_EXERCISES[day];
-  const prompts = weekOne || [
-    { type: "basic", question: `Write a small program using ${topic}.`, hint: "Start with a short example that demonstrates the topic." },
-    { type: "medium", question: `Solve a practical problem that uses ${topic}.`, hint: "Break the problem into input, processing, and output." },
-    { type: "interview", question: `Solve an interview-style challenge involving ${topic}.`, hint: "Consider edge cases before choosing your approach." },
-    { type: "theory", question: `Explain the main ideas in ${topic} and when you would use them.`, hint: "Use a small example to make the explanation concrete." }
-  ];
+  const prompts = PYTHON_WEEK_ONE_EXERCISES[day] || PYTHON_TOPIC_EXERCISES[day] || [];
 
   return prompts.map((exercise) => ({
     ...exercise,
+    code: "",
+    answer: "",
     githubLink: "",
+    githubFileUrl: "",
     done: false,
     completedDate: ""
   }));
@@ -213,10 +343,30 @@ function normalizeState(parsed) {
         : day.topic || defaultDay.topic;
       const defaultExercises = createPythonExercises(day.day || index + 1, topic);
       const exercises = Array.isArray(day.exercises) && day.exercises.length === 4
-        ? day.exercises.map((exercise, exerciseIndex) => ({
-          ...defaultExercises[exerciseIndex],
-          ...exercise
-        }))
+        ? day.exercises.map((exercise, exerciseIndex) => {
+          const prompt = defaultExercises[exerciseIndex];
+          const oldTopics = [topic, previousTopic].filter(Boolean);
+          const hasGenericPrompt = oldTopics.some((oldTopic) => {
+            const genericQuestions = {
+              basic: `Write a small program using ${oldTopic}.`,
+              medium: `Solve a practical problem that uses ${oldTopic}.`,
+              interview: `Solve an interview-style challenge involving ${oldTopic}.`,
+              theory: `Explain the main ideas in ${oldTopic} and when you would use them.`
+            };
+            return exercise.question === genericQuestions[exercise.type];
+          });
+          return {
+            ...prompt,
+            ...exercise,
+            question: hasGenericPrompt ? prompt.question : exercise.question || prompt.question,
+            hint: hasGenericPrompt ? prompt.hint : exercise.hint || prompt.hint,
+            sampleInput: prompt.sampleInput || "",
+            sampleOutput: prompt.sampleOutput || "",
+            code: typeof exercise.code === "string" ? exercise.code : "",
+            answer: typeof exercise.answer === "string" ? exercise.answer : "",
+            githubFileUrl: typeof exercise.githubFileUrl === "string" ? exercise.githubFileUrl : ""
+          };
+        })
         : defaultExercises;
       return {
         ...defaultDay,
@@ -310,12 +460,23 @@ let activeSection = "dashboard";
 let searchQuery = "";
 let dashboardGraphMode = "daily";
 let pythonFilter = "all";
+let activePythonTaskKey = "";
+let pythonTaskInputs = Object.create(null);
+let pythonTaskRunResults = Object.create(null);
+let pythonCodeEditor = null;
+let pyodideWorker = null;
+let activePythonRun = null;
+let pythonRunSequence = 0;
+let pythonTaskPushStatuses = Object.create(null);
+let activePythonPush = null;
+let pythonPushSequence = 0;
 let selectedDailyDate = getTodayISO();
 let holidayFilter = "all";
 let calendarCursor = new Date();
 let uiFeedback = { certError: "", settingsMsg: "", linkedinMsg: "" };
 
 window.startTracker = async function (session) {
+  resetPythonTaskRuntime();
   activeSession = session;
   persistenceReady = false;
   lastPersistenceError = "";
@@ -332,6 +493,7 @@ window.startTracker = async function (session) {
 window.stopTracker = function () {
   if (saveTimer) clearTimeout(saveTimer);
   saveTimer = null;
+  resetPythonTaskRuntime();
   persistenceReady = false;
   hasCloudState = false;
   activeSession = null;
@@ -339,6 +501,307 @@ window.stopTracker = function () {
   document.getElementById("appScreen").style.display = "none";
   showSyncStatus("");
 };
+
+function resetPythonTaskRuntime() {
+  if (pythonCodeEditor) {
+    pythonCodeEditor.toTextArea();
+    pythonCodeEditor = null;
+  }
+  if (activePythonRun) {
+    clearTimeout(activePythonRun.loadTimer);
+    clearTimeout(activePythonRun.executionTimer);
+  }
+  if (pyodideWorker) {
+    pyodideWorker.terminate();
+    pyodideWorker = null;
+  }
+  activePythonTaskKey = "";
+  activePythonRun = null;
+  pythonTaskInputs = Object.create(null);
+  pythonTaskRunResults = Object.create(null);
+  pythonTaskPushStatuses = Object.create(null);
+  activePythonPush = null;
+  pythonPushSequence += 1;
+}
+
+function initializePythonTaskEditor(container) {
+  const openTask = container.querySelector(".exercise-card.is-open");
+  const taskToggle = openTask?.querySelector("[data-python-task-toggle]");
+  if (!taskToggle || taskToggle.dataset.exerciseType === "theory") return;
+  const textarea = openTask.querySelector(".python-task-editor");
+  if (!textarea || !window.CodeMirror) return;
+
+  const taskKey = `${taskToggle.dataset.pythonTaskToggle}:${taskToggle.dataset.exerciseType}`;
+  pythonCodeEditor = window.CodeMirror.fromTextArea(textarea, {
+    mode: "python",
+    lineNumbers: true,
+    indentUnit: 4,
+    tabSize: 4,
+    lineWrapping: true
+  });
+  pythonCodeEditor.getWrapperElement().classList.add("python-code-editor");
+  pythonCodeEditor.on("change", (editor) => {
+    const [day, type] = taskKey.split(":");
+    const dayObj = state.pythonDays.find((item) => item.day === Number(day));
+    const exercise = dayObj?.exercises.find((item) => item.type === type);
+    if (exercise) {
+      exercise.code = editor.getValue();
+      saveState();
+    }
+  });
+}
+
+function updatePythonTaskRunPanel(taskKey) {
+  const panel = Array.from(document.querySelectorAll("[data-python-run-result]"))
+    .find((element) => element.dataset.pythonRunResult === taskKey);
+  if (!panel) return;
+
+  const result = pythonTaskRunResults[taskKey] || {};
+  const status = panel.querySelector("[data-python-run-status]");
+  const output = panel.querySelector("[data-python-run-output]");
+  const stderr = panel.querySelector("[data-python-run-stderr]");
+  const error = panel.querySelector("[data-python-run-error]");
+  if (status) status.textContent = result.status || "Run your code to see output.";
+  if (output) {
+    output.textContent = result.output || "";
+    output.hidden = !result.output;
+  }
+  if (stderr) {
+    stderr.textContent = result.stderr || "";
+    stderr.hidden = !result.stderr;
+  }
+  if (error) {
+    error.textContent = result.error || "";
+    error.hidden = !result.error;
+  }
+}
+
+function updatePythonRunButtons() {
+  document.querySelectorAll("[data-python-run]").forEach((button) => {
+    const taskKey = `${button.dataset.pythonRun}:${button.dataset.exerciseType}`;
+    button.disabled = Boolean(activePythonRun);
+    button.textContent = activePythonRun?.taskKey === taskKey ? "Running…" : "Run Python";
+  });
+}
+
+function finishPythonRun(result, terminateWorker = false) {
+  if (!activePythonRun) return;
+  const run = activePythonRun;
+  clearTimeout(run.loadTimer);
+  clearTimeout(run.executionTimer);
+  if (terminateWorker && pyodideWorker) {
+    pyodideWorker.terminate();
+    pyodideWorker = null;
+  }
+  pythonTaskRunResults[run.taskKey] = {
+    status: result.status,
+    output: result.output || "",
+    stderr: result.stderr || "",
+    error: result.error || ""
+  };
+  activePythonRun = null;
+  updatePythonTaskRunPanel(run.taskKey);
+  updatePythonRunButtons();
+}
+
+function handlePythonWorkerMessage(event) {
+  const message = event.data;
+  if (!activePythonRun || message.requestId !== activePythonRun.requestId) return;
+
+  if (message.type === "ready") {
+    clearTimeout(activePythonRun.loadTimer);
+    pythonTaskRunResults[activePythonRun.taskKey] = {
+      status: "Running Python…",
+      output: "",
+      stderr: "",
+      error: ""
+    };
+    updatePythonTaskRunPanel(activePythonRun.taskKey);
+    activePythonRun.executionTimer = setTimeout(() => {
+      finishPythonRun({
+        status: "Stopped after timeout.",
+        error: "Python execution exceeded 15 seconds. The worker was stopped."
+      }, true);
+    }, 15000);
+    return;
+  }
+
+  if (message.type === "result") {
+    finishPythonRun({
+      status: message.error ? "Python error." : "Execution finished.",
+      output: message.output,
+      stderr: message.stderr,
+      error: message.error
+    });
+  }
+}
+
+function handlePythonWorkerError(event) {
+  event.preventDefault();
+  finishPythonRun({
+    status: "Could not run Python.",
+    error: event.message || "The Python worker failed to load."
+  }, true);
+}
+
+function getPythonWorker() {
+  if (pyodideWorker) return pyodideWorker;
+  if (!window.Worker) throw new Error("Web Workers are not supported in this browser.");
+
+  pyodideWorker = new Worker(new URL("pyodide-runner.js", window.location.href), { type: "module" });
+  pyodideWorker.addEventListener("message", handlePythonWorkerMessage);
+  pyodideWorker.addEventListener("error", handlePythonWorkerError);
+  return pyodideWorker;
+}
+
+function runPythonTask(button) {
+  if (activePythonRun) return;
+  const taskKey = `${button.dataset.pythonRun}:${button.dataset.exerciseType}`;
+  const [day, type] = taskKey.split(":");
+  const dayObj = state.pythonDays.find((item) => item.day === Number(day));
+  const exercise = dayObj?.exercises.find((item) => item.type === type);
+  const code = pythonCodeEditor && activePythonTaskKey === taskKey
+    ? pythonCodeEditor.getValue()
+    : exercise?.code || "";
+  const inputText = pythonTaskInputs[taskKey] || "";
+  const inputLines = inputText === "" ? [] : inputText.replace(/\r\n/g, "\n").split("\n");
+  const requestId = ++pythonRunSequence;
+
+  activePythonRun = {
+    requestId,
+    taskKey,
+    loadTimer: setTimeout(() => {
+      finishPythonRun({
+        status: "Pyodide did not finish loading.",
+        error: "Check your internet connection and try again. Pyodide is loaded from a CDN."
+      }, true);
+    }, 90000),
+    executionTimer: null
+  };
+  pythonTaskRunResults[taskKey] = {
+    status: "Loading Pyodide…",
+    output: "",
+    stderr: "",
+    error: ""
+  };
+  updatePythonTaskRunPanel(taskKey);
+  updatePythonRunButtons();
+
+  try {
+    getPythonWorker().postMessage({ type: "run", requestId, code, inputLines });
+  } catch (error) {
+    finishPythonRun({
+      status: "Could not start Python.",
+      error: error.message || "The Python worker could not be started."
+    }, true);
+  }
+}
+
+function getSafeGithubFileUrl(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || url.hostname !== "github.com" || !url.pathname.includes("/python_basic/blob/")) return "";
+    return url.href;
+  } catch {
+    return "";
+  }
+}
+
+function updatePythonTaskPushPanel(taskKey) {
+  const panel = Array.from(document.querySelectorAll("[data-python-push-panel]"))
+    .find((element) => element.dataset.pythonPushPanel === taskKey);
+  if (!panel) return;
+
+  const status = panel.querySelector("[data-python-push-status]");
+  const link = panel.querySelector("[data-python-push-link]");
+  const [day, type] = taskKey.split(":");
+  const exercise = state.pythonDays
+    .find((item) => item.day === Number(day))
+    ?.exercises.find((item) => item.type === type);
+  const pushStatus = pythonTaskPushStatuses[taskKey] || { message: "GitHub push is limited to Day 1 files.", type: "info" };
+  const safeUrl = getSafeGithubFileUrl(exercise?.githubFileUrl || "");
+  if (status) {
+    status.textContent = pushStatus.message;
+    status.className = `python-push-status ${pushStatus.type}`;
+  }
+  if (link) {
+    link.hidden = !safeUrl;
+    if (safeUrl) link.href = safeUrl;
+  }
+}
+
+function updatePythonPushButtons() {
+  document.querySelectorAll("[data-push-python]").forEach((button) => {
+    const taskKey = `${button.dataset.pushPython}:${button.dataset.exerciseType}`;
+    button.disabled = Boolean(activePythonPush);
+    button.textContent = activePythonPush?.taskKey === taskKey ? "Pushing…" : "Push to GitHub";
+  });
+}
+
+function setPythonTaskPushStatus(taskKey, message, type) {
+  pythonTaskPushStatuses[taskKey] = { message, type };
+  updatePythonTaskPushPanel(taskKey);
+}
+
+async function pushPythonTask(button) {
+  if (activePythonPush) return;
+  const day = Number(button.dataset.pushPython);
+  const type = button.dataset.exerciseType;
+  const taskKey = `${day}:${type}`;
+  const dayObj = state.pythonDays.find((item) => item.day === day);
+  const exercise = dayObj?.exercises.find((item) => item.type === type);
+  if (!exercise) {
+    setPythonTaskPushStatus(taskKey, "Could not find this task in your tracker.", "error");
+    return;
+  }
+
+  const content = type === "theory"
+    ? exercise.answer
+    : pythonCodeEditor && activePythonTaskKey === taskKey
+      ? pythonCodeEditor.getValue()
+      : exercise.code;
+  if (typeof content !== "string" || !content.trim()) {
+    setPythonTaskPushStatus(taskKey, "Add code or an answer before pushing.", "error");
+    return;
+  }
+
+  const userId = activeSession?.user.id;
+  if (!userId) {
+    setPythonTaskPushStatus(taskKey, "Sign in again before pushing a task.", "error");
+    return;
+  }
+
+  const requestId = ++pythonPushSequence;
+  activePythonPush = { requestId, taskKey, userId };
+  setPythonTaskPushStatus(taskKey, "Pushing to GitHub…", "info");
+  updatePythonPushButtons();
+
+  try {
+    const result = await window.supabase.functions.pushPythonTask({ day, type, content });
+    const fileUrl = getSafeGithubFileUrl(result.fileUrl);
+    if (!fileUrl) throw new Error("GitHub updated the file but returned an invalid file link.");
+    if (activePythonPush?.requestId !== requestId || activeSession?.user.id !== userId) return;
+
+    exercise.githubFileUrl = fileUrl;
+    saveState();
+    const saveError = await window.flushTrackerSave();
+    if (activePythonPush?.requestId !== requestId || activeSession?.user.id !== userId) return;
+    setPythonTaskPushStatus(
+      taskKey,
+      saveError ? `Pushed to GitHub, but could not save the file link: ${saveError}` : "Pushed to GitHub and saved the file link.",
+      saveError ? "error" : "success"
+    );
+  } catch (error) {
+    if (activePythonPush?.requestId === requestId && activeSession?.user.id === userId) {
+      setPythonTaskPushStatus(taskKey, error.message || "Could not push this task to GitHub.", "error");
+    }
+  } finally {
+    if (activePythonPush?.requestId === requestId) {
+      activePythonPush = null;
+      updatePythonPushButtons();
+    }
+  }
+}
 
 function esc(str) {
   return String(str ?? "")
@@ -872,6 +1335,10 @@ function renderDashboard() {
 // ==========================================================================
 function renderPython28Days() {
   const container = document.getElementById("view-python");
+  if (pythonCodeEditor) {
+    pythonCodeEditor.toTextArea();
+    pythonCodeEditor = null;
+  }
   const m = getMetrics();
   const q = searchQuery.trim().toLowerCase();
 
@@ -947,10 +1414,35 @@ function renderPython28Days() {
                   </div>
 
                   <div class="python-exercises">
-                    ${d.exercises.map((exercise) => `
-                      <article class="exercise-card ${exercise.done ? "completed" : ""}" id="python-task-${d.day}-${esc(exercise.type)}">
+                    ${d.exercises.map((exercise) => {
+                      const taskKey = `${d.day}:${exercise.type}`;
+                      const detailsId = `python-task-details-${d.day}-${esc(exercise.type)}`;
+                      const isOpen = activePythonTaskKey === taskKey;
+                      const isCodingTask = exercise.type !== "theory";
+                      const editorValue = isCodingTask ? exercise.code || "" : exercise.answer || "";
+                      const githubFileUrl = getSafeGithubFileUrl(exercise.githubFileUrl || "");
+                      const pushStatus = pythonTaskPushStatuses[taskKey] || { message: "GitHub push is limited to Day 1 files.", type: "info" };
+                      const runResult = pythonTaskRunResults[taskKey] || {
+                        status: "Run your code to see output.",
+                        output: "",
+                        stderr: "",
+                        error: ""
+                      };
+                      return `
+                      <article class="exercise-card ${exercise.done ? "completed" : ""} ${isOpen ? "is-open" : ""}" id="python-task-${d.day}-${esc(exercise.type)}">
                         <div class="exercise-heading">
-                          <h4>${esc(exercise.type)} task</h4>
+                          <button
+                            type="button"
+                            class="exercise-open-toggle"
+                            id="python-task-toggle-${d.day}-${esc(exercise.type)}"
+                            data-python-task-toggle="${d.day}"
+                            data-exercise-type="${esc(exercise.type)}"
+                            aria-expanded="${isOpen}"
+                            aria-controls="${detailsId}"
+                          >
+                            <span class="exercise-name">${esc(exercise.type)} task</span>
+                            <span class="exercise-open-label" aria-hidden="true">${isOpen ? "Close" : "Open"}</span>
+                          </button>
                           <button
                             type="button"
                             class="btn btn-sm ${exercise.done ? "exercise-done" : ""}"
@@ -959,21 +1451,105 @@ function renderPython28Days() {
                             aria-label="${exercise.done ? "Mark incomplete" : "Mark done"}: ${esc(exercise.type)} task"
                           >${exercise.done ? "Done ✓" : "Done"}</button>
                         </div>
-                        <p class="exercise-question">${esc(exercise.question)}</p>
-                        <p class="exercise-hint"><strong>Hint:</strong> ${esc(exercise.hint)}</p>
-                        <label class="field exercise-link-field">
-                          <span>GitHub link</span>
-                          <input
-                            class="input"
-                            type="url"
-                            placeholder="https://github.com/..."
-                            value="${esc(exercise.githubLink || "")}"
-                            data-exercise-link="${d.day}"
-                            data-exercise-type="${esc(exercise.type)}"
-                          />
-                        </label>
+                        <div class="exercise-details" id="${detailsId}" ${isOpen ? "" : "hidden"}>
+                          <p class="exercise-question">${esc(exercise.question)}</p>
+                          ${isCodingTask ? `
+                            <div class="exercise-samples">
+                              <div>
+                                <span class="exercise-sample-label">Sample input</span>
+                                <pre>${esc(exercise.sampleInput || "")}</pre>
+                              </div>
+                              <div>
+                                <span class="exercise-sample-label">Sample output</span>
+                                <pre>${esc(exercise.sampleOutput || "")}</pre>
+                              </div>
+                            </div>
+                          ` : ""}
+                          <p class="exercise-hint"><strong>Hint:</strong> ${esc(exercise.hint)}</p>
+                          <label class="field exercise-editor-field">
+                            <span>${isCodingTask ? "Python code" : "Your answer"}</span>
+                            <textarea
+                              class="textarea python-task-editor"
+                              data-python-task-editor="${d.day}"
+                              data-exercise-type="${esc(exercise.type)}"
+                              aria-label="${isCodingTask ? "Code" : "Answer"} for Day ${d.day}, ${esc(exercise.type)} task"
+                              rows="${isCodingTask ? 12 : 7}"
+                              spellcheck="${!isCodingTask}"
+                            >${esc(editorValue)}</textarea>
+                          </label>
+                          ${isCodingTask ? `
+                            ${!window.CodeMirror ? '<p class="python-editor-warning">CodeMirror could not load; a plain text editor is available.</p>' : ""}
+                            <label class="field exercise-input-field">
+                              <span>Input values for input() (one value per line)</span>
+                              <textarea
+                                class="textarea python-input-values"
+                                data-python-task-input="${d.day}"
+                                data-exercise-type="${esc(exercise.type)}"
+                                aria-label="Input values for Day ${d.day}, ${esc(exercise.type)} task"
+                                rows="3"
+                                placeholder="Enter one value on each line"
+                              >${esc(pythonTaskInputs[taskKey] || "")}</textarea>
+                            </label>
+                            <button
+                              class="btn btn-primary btn-sm python-run-button"
+                              type="button"
+                              data-python-run="${d.day}"
+                              data-exercise-type="${esc(exercise.type)}"
+                              ${activePythonRun ? "disabled" : ""}
+                            >${activePythonRun?.taskKey === taskKey ? "Running…" : "Run Python"}</button>
+                            <div
+                              class="python-run-result"
+                              data-python-run-result="${taskKey}"
+                              role="status"
+                              aria-live="polite"
+                              aria-busy="${activePythonRun?.taskKey === taskKey}"
+                            >
+                              <span class="python-run-status" data-python-run-status>${esc(runResult.status)}</span>
+                              <pre class="python-run-output" data-python-run-output ${runResult.output ? "" : "hidden"}>${esc(runResult.output)}</pre>
+                              <pre class="python-run-stderr" data-python-run-stderr ${runResult.stderr ? "" : "hidden"}>${esc(runResult.stderr)}</pre>
+                              <pre class="python-run-error" data-python-run-error ${runResult.error ? "" : "hidden"}>${esc(runResult.error)}</pre>
+                            </div>
+                          ` : ""}
+                          ${d.day === 1 ? `
+                          <div class="python-task-push" data-python-push-panel="${taskKey}">
+                            <button
+                              class="btn btn-sm python-push-button"
+                              type="button"
+                              data-push-python="${d.day}"
+                              data-exercise-type="${esc(exercise.type)}"
+                              ${activePythonPush ? "disabled" : ""}
+                            >${activePythonPush?.taskKey === taskKey ? "Pushing…" : "Push to GitHub"}</button>
+                            <p
+                              class="python-push-status ${esc(pushStatus.type)}"
+                              data-python-push-status
+                              role="status"
+                              aria-live="polite"
+                            >${esc(pushStatus.message)}</p>
+                            <a
+                              class="link-pill python-pushed-file-link"
+                              data-python-push-link
+                              href="${esc(githubFileUrl)}"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              ${githubFileUrl ? "" : "hidden"}
+                            >View pushed file</a>
+                          </div>
+                          ` : ""}
+                          <label class="field exercise-link-field">
+                            <span>GitHub link</span>
+                            <input
+                              class="input"
+                              type="url"
+                              placeholder="https://github.com/..."
+                              value="${esc(exercise.githubLink || "")}"
+                              data-exercise-link="${d.day}"
+                              data-exercise-type="${esc(exercise.type)}"
+                            />
+                          </label>
+                        </div>
                       </article>
-                    `).join("")}
+                    `;
+                    }).join("")}
                   </div>
 
                   <details class="legacy-checklist">
@@ -1018,6 +1594,8 @@ function renderPython28Days() {
       <div id="embeddedDailyTracker"></div>
     </div>
   `;
+  initializePythonTaskEditor(container);
+  updatePythonRunButtons();
   renderDailyTracker();
 }
 
@@ -2207,6 +2785,27 @@ document.addEventListener("click", async (e) => {
     return;
   }
 
+  const pythonRunButton = e.target.closest("[data-python-run]");
+  if (pythonRunButton) {
+    runPythonTask(pythonRunButton);
+    return;
+  }
+
+  const pythonPushButton = e.target.closest("[data-push-python]");
+  if (pythonPushButton) {
+    await pushPythonTask(pythonPushButton);
+    return;
+  }
+
+  const pythonTaskToggle = e.target.closest("[data-python-task-toggle]");
+  if (pythonTaskToggle) {
+    const taskKey = `${pythonTaskToggle.dataset.pythonTaskToggle}:${pythonTaskToggle.dataset.exerciseType}`;
+    activePythonTaskKey = activePythonTaskKey === taskKey ? "" : taskKey;
+    renderPython28Days();
+    document.getElementById(`python-task-toggle-${pythonTaskToggle.dataset.pythonTaskToggle}-${pythonTaskToggle.dataset.exerciseType}`)?.focus();
+    return;
+  }
+
   const exerciseToggle = e.target.closest("[data-exercise-toggle]");
   if (exerciseToggle) {
     const day = state.pythonDays.find((item) => item.day === Number(exerciseToggle.dataset.exerciseToggle));
@@ -2644,6 +3243,27 @@ document.addEventListener("change", (e) => {
 });
 
 document.addEventListener("input", (e) => {
+  const pythonTaskInput = e.target.closest("[data-python-task-input]");
+  if (pythonTaskInput) {
+    const taskKey = `${pythonTaskInput.dataset.pythonTaskInput}:${pythonTaskInput.dataset.exerciseType}`;
+    pythonTaskInputs[taskKey] = pythonTaskInput.value;
+    return;
+  }
+
+  const pythonTaskEditor = e.target.closest("[data-python-task-editor]");
+  if (pythonTaskEditor) {
+    const taskKey = `${pythonTaskEditor.dataset.pythonTaskEditor}:${pythonTaskEditor.dataset.exerciseType}`;
+    const [day, type] = taskKey.split(":");
+    const dayObj = state.pythonDays.find((item) => item.day === Number(day));
+    const exercise = dayObj?.exercises.find((item) => item.type === type);
+    if (exercise && (type === "theory" || !pythonCodeEditor)) {
+      if (type === "theory") exercise.answer = pythonTaskEditor.value;
+      else exercise.code = pythonTaskEditor.value;
+      saveState();
+    }
+    return;
+  }
+
   const draftField = e.target.closest("[data-linkedin-draft]");
   if (!draftField) return;
   const day = draftField.dataset.linkedinDraft;

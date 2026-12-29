@@ -238,7 +238,44 @@ function createSupabaseClient(url, anonKey) {
     }
   };
 
-  return { auth, data };
+  const functions = {
+    async pushPythonTask({ day, type, content }) {
+      const { data: sessionData, error } = await auth.getSession();
+      if (error) throw error;
+      const session = sessionData.session;
+      if (!session?.access_token || !session.user?.id) {
+        throw new Error("Sign in again before pushing a task to GitHub.");
+      }
+
+      const response = await fetch(`${url}/functions/v1/rapid-service`, {
+        method: "POST",
+        headers: {
+          apikey: anonKey,
+          Authorization: `Bearer ${session.access_token}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ day, type, content })
+      });
+      const text = await response.text();
+      let result = {};
+      if (text) {
+        try {
+          result = JSON.parse(text);
+        } catch {
+          throw new Error("The GitHub function returned an invalid response.");
+        }
+      }
+      if (!result || typeof result !== "object" || Array.isArray(result)) {
+        throw new Error("The GitHub function returned an invalid response.");
+      }
+      if (!response.ok) {
+        throw new Error(typeof result.error === "string" ? result.error : `Could not push the task (${response.status}).`);
+      }
+      return result;
+    }
+  };
+
+  return { auth, data, functions };
 }
 
 window.supabase = createSupabaseClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);

@@ -1848,10 +1848,47 @@ a:hover {
   gap: 8px;
 }
 
-.exercise-heading h4 {
+.exercise-open-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.exercise-open-toggle:focus-visible {
+  outline: 2px solid var(--plum-dark);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.exercise-name {
   font-size: 0.8rem;
   font-weight: 500;
   text-transform: capitalize;
+}
+
+.exercise-open-label {
+  color: var(--plum-muted);
+  font-size: 0.7rem;
+  font-weight: 400;
+}
+
+.exercise-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.exercise-details[hidden] {
+  display: none;
 }
 
 .exercise-done {
@@ -1867,6 +1904,165 @@ a:hover {
 
 .exercise-hint {
   color: var(--plum-muted);
+}
+
+.exercise-samples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.exercise-sample-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.exercise-samples pre {
+  margin: 4px 0 0;
+  padding: 8px 10px;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: var(--bg-pill);
+  font-size: 0.74rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 520px) {
+  .exercise-samples {
+    grid-template-columns: 1fr;
+  }
+}
+
+.exercise-editor-field {
+  gap: 4px;
+}
+
+.python-task-editor {
+  min-height: 180px;
+  resize: vertical;
+  font-family: Consolas, "Courier New", monospace;
+  line-height: 1.5;
+  tab-size: 4;
+}
+
+.python-code-editor.CodeMirror {
+  height: auto;
+  min-height: 180px;
+  max-height: 420px;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  background: var(--bg-pill);
+  color: var(--plum-deep);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.python-code-editor .CodeMirror-scroll {
+  min-height: 180px;
+  max-height: 420px;
+}
+
+.python-code-editor .CodeMirror-gutters {
+  background: var(--bg-cream);
+  border-right: 1px solid var(--border-soft);
+}
+
+.python-code-editor .CodeMirror-linenumber {
+  color: var(--plum-muted);
+}
+
+.python-editor-warning {
+  color: #812c37;
+  font-size: 0.76rem;
+}
+
+.exercise-input-field {
+  gap: 4px;
+}
+
+.python-input-values {
+  min-height: 76px;
+  resize: vertical;
+  font-family: Consolas, "Courier New", monospace;
+  line-height: 1.5;
+}
+
+.python-run-button {
+  align-self: flex-start;
+  min-width: 104px;
+}
+
+.python-task-push {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.python-push-button {
+  background: var(--active-menu);
+  color: var(--active-menu-text);
+}
+
+.python-push-status {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: 0.76rem;
+}
+
+.python-push-status.success {
+  color: #2f6842;
+}
+
+.python-push-status.error {
+  color: #812c37;
+}
+
+.python-pushed-file-link[hidden] {
+  display: none;
+}
+
+.python-run-result {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  background: var(--bg-cream);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+}
+
+.python-run-status {
+  color: var(--plum-muted);
+  font-size: 0.76rem;
+}
+
+.python-run-output,
+.python-run-stderr,
+.python-run-error {
+  max-height: 260px;
+  margin: 0;
+  overflow: auto;
+  padding: 8px;
+  border-radius: 8px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.python-run-output {
+  background: var(--bg-pill);
+  color: var(--plum-deep);
+}
+
+.python-run-stderr,
+.python-run-error {
+  background: #fff5f5;
+  color: #812c37;
 }
 
 .exercise-link-field {
